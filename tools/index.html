@@ -97,6 +97,30 @@
         .search-box.restricted-mode .id-input { width: 33.333%; }
         .search-box button { background: #ff3333; border: none; color: #000; padding: 0.8rem 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem; transition: background 0.3s, transform 0.2s; }
         .search-box button:hover { background: #ff5555; transform: scale(1.02); }
+
+        .search-box button.is-loading {
+            cursor: wait;
+            pointer-events: none;
+            opacity: 0.9;
+            min-width: 112px;
+            justify-content: center;
+        }
+        .search-box button .loading-spinner {
+            width: 17px;
+            height: 17px;
+            border: 2px solid rgba(0, 0, 0, 0.25);
+            border-top-color: #000;
+            border-right-color: #000;
+            border-radius: 50%;
+            display: inline-block;
+            animation: searchSpin 0.7s linear infinite;
+        }
+        @keyframes searchSpin {
+            to { transform: rotate(360deg); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .search-box button .loading-spinner { animation-duration: 1.8s; }
+        }
         .search-box button svg { width: 16px; height: 16px; fill: currentColor; }
 
         .agree-btn {
@@ -1114,6 +1138,14 @@
                         return;
                     }
                     authParams += '&id=' + encodeURIComponent(accountId);
+                }
+                // Mostrar el indicador justo antes de iniciar la redirección.
+                const searchButton = document.querySelector('.search-box button');
+                if (searchButton) {
+                    searchButton.classList.add('is-loading');
+                    searchButton.disabled = true;
+                    searchButton.setAttribute('aria-label', 'Redirigiendo');
+                    searchButton.innerHTML = '<span class="loading-spinner" aria-hidden="true"></span><span>Conectando</span>';
                 }
                 window.location.href = endpoint + separator + authParams;
                 return;
