@@ -1580,7 +1580,7 @@ body::before { display: none !important; }
 <section aria-label="Panel de actividad" class="command-deck">
 <div class="deck-copy">
 <div class="eyebrow"><span class="status-dot"></span> Comunidad de Ciberpatrullaje <span class="eyebrow-divider">/</span> HACK PURGATORY</div>
-<h2>Defiende el conocimiento.<br/><span>Limpia internet.</span></h2>
+<h2><span id="hp-knowledge-headline" style="color: inherit !important;">Defiende el conocimiento.</span><br/><span>Limpia internet.</span></h2>
 <p>Comunidad abierta de ciberseguridad, investigación y recursos gratuitos. Explora los canales, consulta las últimas publicaciones o reporta actividad sospechosa.</p>
 <div class="deck-actions">
 <a class="primary-action" href="https://t.me/HackPurgatory" rel="noopener" target="_blank">Entrar en la comunidad <span>↗</span></a>
@@ -3068,7 +3068,6 @@ nav .menu-toggle { display: none !important; }
       }
     }
 
-   
     return Object.keys(data).length;
   }
 
@@ -3076,7 +3075,6 @@ nav .menu-toggle { display: none !important; }
     const metric = getMetricElement();
     if (!metric) return;
 
-  
     metric.textContent = String(fallbackCount);
 
     try {
@@ -3094,7 +3092,6 @@ nav .menu-toggle { display: none !important; }
       }
       metric.textContent = total.toLocaleString('es-ES');
     } catch (error) {
-      
       console.warn('[HACK PURGATORY] No se pudo actualizar Grupos/Canales Cerrados:', error);
     }
   }
@@ -3104,6 +3101,84 @@ nav .menu-toggle { display: none !important; }
   } else {
     updateClosedGroupsCount();
   }
+})();
+</script>
+
+
+<style id="hp-headline-typewriter-style">
+#hp-knowledge-headline { color: inherit !important; }
+#hp-knowledge-headline::after {
+  content: "";
+  display: inline-block;
+  width: 2px;
+  height: .88em;
+  margin-left: .12em;
+  vertical-align: -.06em;
+  background: currentColor;
+  animation: hp-headline-caret .8s steps(1, end) infinite;
+}
+@keyframes hp-headline-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #hp-knowledge-headline::after { animation: none; }
+}
+</style>
+<script id="hp-headline-typewriter">
+(() => {
+  const headline = document.getElementById('hp-knowledge-headline');
+  const typingTitle = document.getElementById('typing-title');
+  if (!headline || !typingTitle) return;
+
+  const firstText = 'Defiende el conocimiento.';
+  const secondText = 'Lucha por el conocimiento.';
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
+  const startWhenEntryIsComplete = () => {
+    const preloader = document.getElementById('preloader');
+    const preloaderFinished = !preloader || preloader.classList.contains('hidden');
+    const headerFinished = typingTitle.textContent.trim() === '𝐇𝐀𝐂𝐊 [𝐏𝐔𝐑𝐆𝐀𝐓𝐎𝐑𝐘]™';
+    if (!preloaderFinished || !headerFinished) return false;
+
+    headline.textContent = '';
+    let index = 0;
+    const typeFirst = () => {
+      if (index < firstText.length) {
+        headline.textContent += firstText.charAt(index++);
+        window.setTimeout(typeFirst, 68);
+      } else {
+        window.setTimeout(eraseFirst, 1150);
+      }
+    };
+    const eraseFirst = () => {
+      if (headline.textContent.length) {
+        headline.textContent = headline.textContent.slice(0, -1);
+        window.setTimeout(eraseFirst, 34);
+      } else {
+        index = 0;
+        typeSecond();
+      }
+    };
+    const typeSecond = () => {
+      if (index < secondText.length) {
+        headline.textContent += secondText.charAt(index++);
+        window.setTimeout(typeSecond, 68);
+      }
+    };
+    typeFirst();
+    return true;
+  };
+
+  if (startWhenEntryIsComplete()) return;
+  const observer = new MutationObserver(() => {
+    if (startWhenEntryIsComplete()) observer.disconnect();
+  });
+  observer.observe(typingTitle, { childList: true, characterData: true, subtree: true });
+  const preloader = document.getElementById('preloader');
+  if (preloader) observer.observe(preloader, { attributes: true, attributeFilter: ['class'] });
+  window.addEventListener('load', () => {
+    if (startWhenEntryIsComplete()) observer.disconnect();
+  }, { once: true });
 })();
 </script>
 
