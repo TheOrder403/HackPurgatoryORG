@@ -2842,7 +2842,6 @@ nav .menu-toggle { display: none !important; }
   transform-origin: left center !important;
 }
 
-/* Network: etiqueta en el borde izquierdo, unida a su eco */
 .callout-network {
   left: -13% !important;
   top: 61% !important;
@@ -2894,7 +2893,6 @@ nav .menu-toggle { display: none !important; }
   .callout-web { left: 42% !important; top: 84% !important; width: 47% !important; }
 }
 
-/* HACK PURGATORY - API / ENDPOINTS card */
 #tool .hp-api-card{
   margin-top:20px;padding:19px;border:1px solid rgba(255,55,65,.30);
   border-radius:14px;background:linear-gradient(145deg,rgba(35,8,12,.94),rgba(8,8,11,.98) 72%);
@@ -2921,7 +2919,6 @@ nav .menu-toggle { display: none !important; }
 }
 
 
-/* HACK PURGATORY - report flow visual */
 #apps .hp-report-flow{
   --report-red:#ff424d;--report-line:rgba(255,67,78,.34);
   display:grid;grid-template-columns:minmax(150px,.78fr) 28px minmax(155px,.82fr) minmax(230px,1.35fr);
@@ -2973,7 +2970,6 @@ nav .menu-toggle { display: none !important; }
 }
 
 
-/* Report flow refinement: exactly three report categories */
 #apps .hp-report-flow{
   grid-template-columns:minmax(145px,.78fr) 24px minmax(150px,.82fr) minmax(205px,1.22fr);
   gap:10px;padding:18px 16px;align-items:center;
@@ -3003,7 +2999,6 @@ nav .menu-toggle { display: none !important; }
  #apps .hp-report-result{min-height:53px}
 }
 
-/* Final report layout: remove detail column and balance the remaining three categories */
 #apps .hp-report-flow{
   grid-template-columns:minmax(155px,.82fr) 34px minmax(210px,1.18fr)!important;
   gap:14px!important;
@@ -3036,6 +3031,81 @@ nav .menu-toggle { display: none !important; }
 }
 
 </style>
+
+<script id="hp-deleted-groups-live-count">
+(function () {
+  'use strict';
+
+  const endpoint = 'https://hackpurgatory.org/Channel/Censored/deleted.json';
+  const fallbackCount = 252;
+  const labelText = 'Grupos/Canales Cerrados';
+
+  function getMetricElement() {
+    const labels = document.querySelectorAll('.metric-item .metric-label');
+    for (const label of labels) {
+      if (label.textContent.trim() === labelText) {
+        return label.closest('.metric-item')?.querySelector('.metric-value') || null;
+      }
+    }
+    return null;
+  }
+
+  function countEntries(data) {
+    if (Array.isArray(data)) return data.length;
+    if (!data || typeof data !== 'object') {
+      throw new TypeError('Formato JSON no reconocido');
+    }
+
+    const collectionKeys = [
+      'deleted', 'channels', 'groups', 'items', 'data',
+      'records', 'results', 'entries', 'censored'
+    ];
+    for (const key of collectionKeys) {
+      const collection = data[key];
+      if (Array.isArray(collection)) return collection.length;
+      if (collection && typeof collection === 'object') {
+        return Object.keys(collection).length;
+      }
+    }
+
+   
+    return Object.keys(data).length;
+  }
+
+  async function updateClosedGroupsCount() {
+    const metric = getMetricElement();
+    if (!metric) return;
+
+  
+    metric.textContent = String(fallbackCount);
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'GET',
+        cache: 'no-store',
+        headers: { 'Accept': 'application/json' }
+      });
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+
+      const data = await response.json();
+      const total = countEntries(data);
+      if (!Number.isSafeInteger(total) || total < 0) {
+        throw new TypeError('Recuento JSON no válido');
+      }
+      metric.textContent = total.toLocaleString('es-ES');
+    } catch (error) {
+      
+      console.warn('[HACK PURGATORY] No se pudo actualizar Grupos/Canales Cerrados:', error);
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', updateClosedGroupsCount, { once: true });
+  } else {
+    updateClosedGroupsCount();
+  }
+})();
+</script>
 
 </body>
 </html>
