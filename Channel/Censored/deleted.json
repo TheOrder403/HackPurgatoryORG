@@ -1,5 +1,35 @@
 [
   {
+    "id": 235,
+    "pais": "México",
+    "ciudad": "Bacalar, Quintana Roo",
+    "coordenadas": [
+      18.6813,
+      -88.3927
+    ],
+    "fecha": "2026-12-07",
+    "titulo": "Cerrado Por La Unidad",
+    "video": "https://hackpurgatory.org/data/video_37@21-09-2025_23-57-01.mp4",
+    "texto": "El siguiente contenido ha sido removido ya que promovia acciones en contra de nuestra comunidad y en contra de la seguridad legal, La Unidad de nuestra comunidad se ha ocupado de eliminarlo exitosamente, eliminaremos cualquier contenido que pueda poner en riesgo la comunidad.",
+    "link": "t.me/sinoenviostickernosoyyo_bot",
+    "categoria": "Censuras"
+  },
+  {
+    "id": 234,
+    "pais": "México",
+    "ciudad": "Real de Catorce, San Luis Potosí",
+    "coordenadas": [
+      23.6897,
+      -100.8878
+    ],
+    "fecha": "2026-12-07",
+    "titulo": "Cerrado Por La Unidad",
+    "video": "https://hackpurgatory.org/data/video_37@21-09-2025_23-57-01.mp4",
+    "texto": "El siguiente contenido ha sido removido ya que promovia acciones en contra de nuestra comunidad y en contra de la seguridad legal, La Unidad de nuestra comunidad se ha ocupado de eliminarlo exitosamente, eliminaremos cualquier contenido que pueda poner en riesgo la comunidad.",
+    "link": "t.me/caossfbot282828_bot",
+    "categoria": "Censuras"
+  },
+  {
     "id": 233,
     "pais": "España",
     "ciudad": "Ronda, Málaga",
