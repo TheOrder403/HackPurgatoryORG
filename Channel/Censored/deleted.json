@@ -1,5 +1,35 @@
 [
   {
+    "id": 246,
+    "pais": "Perú",
+    "ciudad": "Tarapoto, San Martín",
+    "coordenadas": [
+      -6.4861,
+      -76.3656
+    ],
+    "fecha": "2026-12-09",
+    "titulo": "Cerrado Por La Unidad",
+    "video": "https://hackpurgatory.org/data/video_37@21-09-2025_23-57-01.mp4",
+    "texto": "El siguiente contenido ha sido removido ya que promovia acciones en contra de nuestra comunidad y en contra de la seguridad legal, La Unidad de nuestra comunidad se ha ocupado de eliminarlo exitosamente, eliminaremos cualquier contenido que pueda poner en riesgo la comunidad.",
+    "link": "t.me/defaceperu6",
+    "categoria": "Censuras"
+  },
+  {
+    "id": 245,
+    "pais": "Perú",
+    "ciudad": "Arequipa, Arequipa",
+    "coordenadas": [
+      -16.4090,
+      -71.5375
+    ],
+    "fecha": "2026-12-09",
+    "titulo": "Cerrado Por La Unidad",
+    "video": "https://hackpurgatory.org/data/video_37@21-09-2025_23-57-01.mp4",
+    "texto": "El siguiente contenido ha sido removido ya que promovia acciones en contra de nuestra comunidad y en contra de la seguridad legal, La Unidad de nuestra comunidad se ha ocupado de eliminarlo exitosamente, eliminaremos cualquier contenido que pueda poner en riesgo la comunidad.",
+    "link": "t.me/defaceperu5",
+    "categoria": "Censuras"
+  },
+  {
     "id": 244,
     "pais": "Argentina",
     "ciudad": "San Carlos de Bariloche, Río Negro",
