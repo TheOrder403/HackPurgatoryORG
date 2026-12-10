@@ -2,8 +2,11 @@
   {
     "id": 250,
     "pais": "Argentina",
-    "ciudad": "Alto Calilegua, Jujuy",
-    "coordenadas": [-23.6833, -64.8833],
+    "ciudad": "Salta, Salta",
+    "coordenadas": [
+      -24.7821,
+      -65.4232
+    ],
     "fecha": "2026-12-10",
     "titulo": "Cerrado Por La Unidad",
     "video": "https://hackpurgatory.org/data/video_37@21-09-2025_23-57-01.mp4",
