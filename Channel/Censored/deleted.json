@@ -1,5 +1,35 @@
 [
   {
+    "id": 252,
+    "pais": "Perú",
+    "ciudad": "Piura, Piura",
+    "coordenadas": [
+      -5.1945,
+      -80.6328
+    ],
+    "fecha": "2026-12-10",
+    "titulo": "Cerrado Por La Unidad",
+    "video": "https://hackpurgatory.org/data/video_37@21-09-2025_23-57-01.mp4",
+    "texto": "El siguiente contenido ha sido removido ya que promovia acciones en contra de nuestra comunidad y en contra de la seguridad legal, La Unidad de nuestra comunidad se ha ocupado de eliminarlo exitosamente, eliminaremos cualquier contenido que pueda poner en riesgo la comunidad.",
+    "link": "t.me/defaceperu9",
+    "categoria": "Censuras"
+  },
+  {
+    "id": 251,
+    "pais": "Perú",
+    "ciudad": "Huancayo, Junín",
+    "coordenadas": [
+      -12.0651,
+      -75.2049
+    ],
+    "fecha": "2026-12-10",
+    "titulo": "Cerrado Por La Unidad",
+    "video": "https://hackpurgatory.org/data/video_37@21-09-2025_23-57-01.mp4",
+    "texto": "El siguiente contenido ha sido removido ya que promovia acciones en contra de nuestra comunidad y en contra de la seguridad legal, La Unidad de nuestra comunidad se ha ocupado de eliminarlo exitosamente, eliminaremos cualquier contenido que pueda poner en riesgo la comunidad.",
+    "link": "t.me/defaceperu8",
+    "categoria": "Censuras"
+  },
+  {
     "id": 250,
     "pais": "Argentina",
     "ciudad": "Alto calilegua, Jujuy",
