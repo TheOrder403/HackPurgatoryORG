@@ -705,6 +705,39 @@ footer {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
+.news-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0 8px;
+}
+.news-page-btn {
+  min-width: 125px;
+  padding: 11px 20px;
+  border: 1px solid rgba(255,65,73,.55);
+  border-radius: 7px;
+  background: linear-gradient(135deg, #26090c, #111114);
+  color: #ff777d;
+  font: inherit;
+  font-size: .84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s;
+}
+.news-page-btn:hover {
+  background: #b51f29;
+  border-color: #ff626a;
+  color: #fff;
+}
+.news-page-indicator { color: #92959d; font-size: .78rem; }
+@media (max-width: 650px) {
+  .news-pagination { margin-top: 22px; gap: 9px; }
+  .news-page-btn { min-width: 112px; padding: 10px 15px; }
+}
+
+
 </style> 
 <style>
 .news-article-section{margin:22px 0;padding:17px;border-left:2px solid #a8323d;background:rgba(255,255,255,.025);border-radius:0 8px 8px 0}
@@ -743,6 +776,7 @@ footer {
             <div class="news-results-count" id="newsResultsCount" aria-live="polite"></div>
         </div>
         <div class="news-grid" id="newsGrid"></div>
+        <div class="news-pagination" id="newsPagination" aria-label="Paginación de noticias"></div>
         <div class="news-empty" id="newsEmpty" hidden>No se han encontrado noticias que coincidan con tu búsqueda.</div>
     </section>
 </main>
@@ -898,7 +932,11 @@ innerHTML = `                 <article class="featured-post">                   
         return card;
     }
 
-    function renderNewsGrid(query = '') {
+    let newsGridPage = 0;
+    let currentNewsQuery = '';
+
+    function renderNewsGrid(query = currentNewsQuery) {
+        currentNewsQuery = query;
         const sortedNews = [...newsDatabase].sort((a, b) => b.date.localeCompare(a.date));
         const normalizedQuery = query.trim().toLocaleLowerCase('es');
         const matches = sortedNews.filter(news => (news.title + ' ' + news.text + ' ' + news.category).toLocaleLowerCase('es').includes(normalizedQuery));
@@ -906,6 +944,9 @@ innerHTML = `                 <article class="featured-post">                   
         const grid = document.getElementById('newsGrid');
         const count = document.getElementById('newsResultsCount');
         const empty = document.getElementById('newsEmpty');
+        const pagination = document.getElementById('newsPagination');
+        const pageSize = window.matchMedia('(max-width: 650px)').matches ? 3 : 6;
+
         featuredHost.replaceChildren();
         grid.replaceChildren();
         const featured = sortedNews[0];
@@ -913,13 +954,50 @@ innerHTML = `                 <article class="featured-post">                   
             featuredHost.appendChild(createNewsCard(featured, true));
         }
         const gridItems = matches.filter(item => !featured || item.id !== featured.id);
-        gridItems.forEach(news => grid.appendChild(createNewsCard(news)));
-        count.textContent = normalizedQuery ? `${matches.length} resultado${matches.length === 1 ? '' : 's'}` : `${sortedNews.length} publicaciones`;
+        const totalPages = Math.max(1, Math.ceil(gridItems.length / pageSize));
+        newsGridPage = Math.min(newsGridPage, totalPages - 1);
+        const pageItems = gridItems.slice(newsGridPage * pageSize, (newsGridPage + 1) * pageSize);
+        pageItems.forEach(news => grid.appendChild(createNewsCard(news)));
+        count.textContent = normalizedQuery
+            ? `${matches.length} resultado${matches.length === 1 ? '' : 's'}`
+            : `${sortedNews.length} publicaciones`;
         empty.hidden = matches.length !== 0;
         document.querySelector('.news-list-section').hidden = normalizedQuery && matches.length === 0;
         if (normalizedQuery && matches.length === 0) {
             document.querySelector('.news-list-section').hidden = false;
             empty.hidden = false;
+        }
+
+        pagination.replaceChildren();
+        if (gridItems.length > pageSize) {
+            if (newsGridPage > 0) {
+                const previous = document.createElement('button');
+                previous.type = 'button';
+                previous.className = 'news-page-btn';
+                previous.textContent = '← Anterior';
+                previous.addEventListener('click', () => {
+                    newsGridPage--;
+                    renderNewsGrid(currentNewsQuery);
+                    document.querySelector('.news-list-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                pagination.appendChild(previous);
+            }
+            const indicator = document.createElement('span');
+            indicator.className = 'news-page-indicator';
+            indicator.textContent = `Página ${newsGridPage + 1} de ${totalPages}`;
+            pagination.appendChild(indicator);
+            if (newsGridPage < totalPages - 1) {
+                const next = document.createElement('button');
+                next.type = 'button';
+                next.className = 'news-page-btn';
+                next.textContent = 'Siguiente →';
+                next.addEventListener('click', () => {
+                    newsGridPage++;
+                    renderNewsGrid(currentNewsQuery);
+                    document.querySelector('.news-list-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+                pagination.appendChild(next);
+            }
         }
     }
 
@@ -932,7 +1010,19 @@ innerHTML = `                 <article class="featured-post">                   
             event.preventDefault(); document.getElementById('newsSearch').focus();
         }
     });
-    document.getElementById('newsSearch').addEventListener('input', (event) => renderNewsGrid(event.target.value));
+    document.getElementById('newsSearch').addEventListener('input', (event) => {
+        newsGridPage = 0;
+        renderNewsGrid(event.target.value);
+    });
+    let lastNewsPageSize = window.matchMedia('(max-width: 650px)').matches ? 3 : 6;
+    window.addEventListener('resize', () => {
+        const nextPageSize = window.matchMedia('(max-width: 650px)').matches ? 3 : 6;
+        if (nextPageSize !== lastNewsPageSize) {
+            lastNewsPageSize = nextPageSize;
+            newsGridPage = 0;
+            renderNewsGrid(currentNewsQuery);
+        }
+    });
 
 
     window.addEventListener("load", () => { setTimeout(startTypingAnimation, 300); renderNewsGrid(); });      window.changeMonth = changeMonth;     window.changeNews = changeNews;      (function() {         const canvas = document.getElementById('particles-canvas');         if (!canvas) return;         const ctx = canvas.getContext('2d');         let width, height;         let particles = [];          function resizeCanvas() {             width = window.innerWidth;             height = window.innerHeight;             canvas.width = width;             canvas.height = height;         }          window.addEventListener('resize', resizeCanvas);         resizeCanvas();          const PARTICLE_COUNT = 80;         const MAX_SPEED = 2.0;         const MIN_SPEED = 0.6;         const SIZE_MIN = 2;         const SIZE_MAX = 5;          class Particle {             constructor() { this.reset(true); }             reset(initial = false) {                 this.x = Math.random() * width;                 this.y = initial ? Math.random() * height : -Math.random() * 100;                 this.size = Math.random() * (SIZE_MAX - SIZE_MIN) + SIZE_MIN;                 this.speedY = Math.random() * (MAX_SPEED - MIN_SPEED) + MIN_SPEED;                 this.opacity = Math.random() * 0.7 + 0.3;                 this.drift = (Math.random() - 0.5) * 0.4;             }             update() {                 this.y += this.speedY;                 this.x += this.drift;                 if (this.y > height + 20) this.reset(false);                 if (this.x < -20) this.x = width + 20;                 if (this.x > width + 20) this.x = -20;             }             draw() {                 ctx.beginPath();                 ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);                 ctx.fillStyle = `rgba(255, 0, 0, ${this.opacity})`;                 ctx.fill();                 ctx.shadowColor = 'rgba(255, 0, 0, 0.2)';                 ctx.shadowBlur = 10;                 ctx.fill();                 ctx.shadowBlur = 0;             }         }          for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());          function animate() {             ctx.clearRect(0, 0, width, height);             for (let p of particles) { p.update(); p.draw(); }             requestAnimationFrame(animate);         }         animate();     })(); </script>  </body> </html> 
