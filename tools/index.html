@@ -15,6 +15,7 @@
         html, body { width: 100%; min-height: 100vh; color: #fff; line-height: 1.6; overflow-x: hidden; background: #000; display: flex; flex-direction: column; }
         body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: linear-gradient(rgba(255, 51, 51, 0.08) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 51, 51, 0.08) 1px, transparent 1px); background-size: 40px 40px; z-index: 0; pointer-events: none; }
         #particles-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; background: transparent; }
+        #horizon-canvas { position: fixed; left: 0; bottom: 0; width: 100%; height: 52vh; z-index: 1; pointer-events: none; background: transparent; }
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 1rem; animation: fadeIn 0.4s ease; }
         .modal-overlay.hidden { display: none; }
         .modal-box { background: #0a0000; border: 2px solid #ff3333; border-radius: 20px; padding: 1.5rem; max-width: 560px; width: 100%; box-shadow: 0 20px 60px rgba(255, 51, 51, 0.3); position: relative; z-index: 10000; }
@@ -44,7 +45,10 @@
         .updates-btn::before { content: ""; width: 7px; height: 7px; background: #ff3333; border-radius: 50%; box-shadow: 0 0 8px #ff3333; animation: pulseDot 1.5s infinite; }
         @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
         main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem 1rem; position: relative; z-index: 10; width: 100%; max-width: 1000px; margin: 0 auto; text-align: center; }
-        .hero-text { text-align: center; margin-bottom: 2rem; animation: fadeInDown 0.8s ease; width: 100%; }
+        .hero-text { text-align: center; margin-bottom: 2rem; animation: fadeInDown 0.8s ease; width: 100%; position: relative; }
+        .hero-text p, .hero-text h2 { position: relative; z-index: 2; }
+        .hero-glass { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 0; pointer-events: none; width: min(92vw, 560px); height: 280px; opacity: 0.9; }
+        @media (min-width: 768px) { .hero-glass { width: min(80vw, 680px); height: 380px; } }
         .hero-text p { font-size: 0.75rem; color: #ff9999; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.8rem; }
         .hero-text h2 {
             font-size: 1.8rem;
@@ -474,6 +478,26 @@
         .filter-btn .private-label { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); margin: 0; font-size: 0.5rem; padding: 2px 6px; background: #1a0000; white-space: nowrap; }
         .filter-btn.active .private-label { background: #000; color: #ff3333; }
         .filter-tabs { padding-top: 6px; row-gap: 0.9rem; }
+        /* Menu desplegable de modulos por categoria */
+        .filter-wrap { position: relative; width: 100%; }
+        .module-menu { position: absolute; top: 0; left: 0; width: min(92vw, 360px); max-height: 340px; overflow-y: auto; background: rgba(12, 0, 0, 0.97); border: 1px solid #ff3333; border-radius: 12px; padding: 0.4rem; z-index: 60; display: none; text-align: left; box-shadow: 0 10px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 51, 51, 0.25); backdrop-filter: blur(10px); animation: fadeInUp 0.18s ease; }
+        .module-menu.show { display: block; }
+        main.menu-open { z-index: 30; }
+        .module-menu-title { font-size: 0.65rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #ff9999; padding: 0.35rem 0.6rem 0.45rem; border-bottom: 1px solid rgba(255, 51, 51, 0.25); margin-bottom: 0.3rem; }
+        .module-item { width: 100%; display: flex; align-items: center; gap: 0.7rem; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 0.55rem 0.6rem; color: #fff; cursor: pointer; text-align: left; transition: background 0.2s, border-color 0.2s; }
+        .module-item:hover, .module-item:focus-visible { background: rgba(255, 51, 51, 0.15); border-color: rgba(255, 51, 51, 0.5); outline: none; }
+        .module-item.selected { background: rgba(255, 51, 51, 0.28); border-color: #ff5555; }
+        .module-item svg { width: 20px; height: 20px; flex-shrink: 0; fill: #ff3333; }
+        .module-item .mi-text { display: flex; flex-direction: column; min-width: 0; }
+        .module-item .mi-name { font-size: 0.85rem; font-weight: 700; }
+        .module-item .mi-desc { font-size: 0.7rem; color: #aaa; line-height: 1.3; }
+        .module-menu-empty { padding: 0.8rem; font-size: 0.8rem; color: #999; }
+        .selected-module { display: none; align-items: center; gap: 0.5rem; background: rgba(255, 51, 51, 0.12); border: 1px solid rgba(255, 51, 51, 0.5); color: #fff; border-radius: 999px; padding: 0.3rem 0.4rem 0.3rem 0.9rem; font-size: 0.78rem; max-width: 100%; }
+        .selected-module.show { display: inline-flex; }
+        .selected-module b { color: #ff5555; font-weight: 700; }
+        .selected-module button { background: transparent; border: none; color: #ff9999; cursor: pointer; font-size: 0.85rem; padding: 0 0.4rem; line-height: 1; }
+        .selected-module button:hover { color: #fff; }
+        .filter-tabs.need-pick .filter-btn { border-color: #ff5555; box-shadow: 0 0 12px rgba(255, 51, 51, 0.45); }
         @media (min-width: 768px) {
             header img { width: 50px; height: 50px; }
         }
@@ -567,6 +591,7 @@
 </head>
 <body>
     <canvas id="particles-canvas"></canvas>
+    <canvas id="horizon-canvas"></canvas>
     <div class="modal-overlay" id="termsModal">
         <div class="modal-box">
             <h2>Términos y Condiciones</h2>
@@ -665,11 +690,16 @@
     </header>
     <main id="mainContent" style="display: none;">
         <div class="hero-text">
+            <canvas id="heroGlass" class="hero-glass" aria-hidden="true"></canvas>
             <p id="heroSubtitle">OSINT PURGATORY SEARCH</p>
             <h2 id="heroTitle"></h2>
         </div>
         <div class="search-container">
-            <div class="filter-tabs" id="filterTabs"></div>
+            <div class="filter-wrap" id="filterWrap">
+                <div class="filter-tabs" id="filterTabs"></div>
+                <div class="module-menu" id="moduleMenu" role="menu"></div>
+            </div>
+            <div class="selected-module" id="selectedModule"><span>Módulo: <b id="selectedModuleName"></b></span><button type="button" onclick="clearSelectedTool()" aria-label="Quitar módulo">✕</button></div>
             <div class="search-box" id="searchBox">
                 <input type="text" id="searchInput" placeholder="Selecciona una herramienta y escribe aquí..." autocomplete="off">
                 <input type="text" id="tokenInput" class="token-input" placeholder="Token" autocomplete="off">
@@ -769,7 +799,7 @@
         });
 
         let currentPanel = 'osint';
-        let currentCategory = 'email';
+        let currentCategory = null;
         let typingInterval;
         let selectedTool = null;
         let formatToastTimeout = null;
@@ -804,7 +834,7 @@
             { name: "Exito Email", description: "Búsqueda de Email en Exito", endpoint: "https://exito.hackpurgatory.org/email?email={value}", type: "email", inputType: "email", example: "john@gmail.com", icon: `<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>` },
             
             { name: "Phone SEON", description: "Búsqueda en +10 sitios por teléfono", endpoint: "https://seon.hackpurgatory.org/raw?value={value}", type: "phone", inputType: "phone", example: "+34666666666", icon: `<svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM12 3v10l3-3h6V3h-9z"/></svg>` },
-            { name: "Colombia Nequi Phone", description: "Búsqueda por teléfono en Colombia", endpoint: "https://nequi.hackpurgatory.org/nequi?numero={value}", type: "phone", inputType: "phone", example: "+571111111111", icon: `<svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM12 3v10l3-3h6V3h-9z"/></svg>` },
+            { name: "Colombia Directory Phone", description: "Búsqueda por teléfono en Colombia", endpoint: "https://nequi.hackpurgatory.org/nequi?numero={value}", type: "phone", inputType: "phone", example: "+571111111111", icon: `<svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM12 3v10l3-3h6V3h-9z"/></svg>` },
             { name: "Cuba Directory Phone", description: "Búsqueda por teléfono en Cuba", endpoint: "https://cuba.hackpurgatory.org/phone?num={value}", type: "phone", inputType: "phone", example: "52111111", icon: `<svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM12 3v10l3-3h6V3h-9z"/></svg>` },
             { name: "Mexico Directory Phone", description: "Búsqueda por teléfono en Mexico", endpoint: "https://mexico.hackpurgatory.org/phone?number={value}", type: "phone", inputType: "phone", example: "+521111111111", icon: `<svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM12 3v10l3-3h6V3h-9z"/></svg>` },
             { name: "Argentina Directory Phone", description: "Búsqueda por teléfono en Argentina", endpoint: "https://mexico.hackpurgatory.org/phone?number={value}", type: "phone", inputType: "phone", example: "+5411111111111", icon: `<svg viewBox="0 0 24 24"><path d="M20 15.5c-1.25 0-2.45-.2-3.57-.57-.35-.11-.74-.03-1.02.24l-2.2 2.2c-2.83-1.44-5.15-3.75-6.59-6.59l2.2-2.21c.28-.26.36-.65.25-1C8.7 6.45 8.5 5.25 8.5 4c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1 0 9.39 7.61 17 17 17 .55 0 1-.45 1-1v-3.5c0-.55-.45-1-1-1zM12 3v10l3-3h6V3h-9z"/></svg>` },
@@ -989,10 +1019,192 @@
             if (heroFullText && h) reserveHeroHeight(h, heroFullText);
         });
 
+        // ===== Lupa ASCII roja animada detrás del título (decorativa) =====
+        let hgDots = [], hgCtx = null, hgW = 0, hgH = 0, hgCx = 0, hgCy = 0, hgR = 0, hgMaxD = 1;
+        let hgStart = 0, hgRAF = null, hgRunning = false, hgLast = 0;
+        const hgReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        function buildHeroGlass() {
+            const cv = document.getElementById('heroGlass');
+            if (!cv) return false;
+            hgCtx = cv.getContext('2d');
+            const w = cv.clientWidth, h = cv.clientHeight;
+            if (!w || !h) return false;
+            const dpr = window.devicePixelRatio || 1;
+            cv.width = w * dpr; cv.height = h * dpr;
+            hgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            hgW = w; hgH = h;
+            const small = window.matchMedia('(max-width: 767px)').matches;
+            const step = small ? 10 : 9, ring = 3.2;
+            const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.30;
+            hgCx = cx; hgCy = cy; hgR = R;
+            hgMaxD = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy));
+            const ang = Math.PI * 0.72;
+            const hx = cx + Math.cos(ang) * R, hy = cy + Math.sin(ang) * R;
+            const ex = cx + Math.cos(ang) * (R * 1.9), ey = cy + Math.sin(ang) * (R * 1.9);
+            const hw = R * 0.16, vx = ex - hx, vy = ey - hy, segL = vx * vx + vy * vy;
+            function segDist(px, py) {
+                let t = ((px - hx) * vx + (py - hy) * vy) / segL;
+                t = Math.max(0, Math.min(1, t));
+                return Math.hypot(px - (hx + t * vx), py - (hy + t * vy));
+            }
+            hgDots = [];
+            for (let y = step / 2; y < h; y += step) {
+                for (let x = step / 2; x < w; x += step) {
+                    const d = Math.hypot(x - cx, y - cy);
+                    let a = 0, s = 1.6, kind = 0;
+                    if (Math.abs(d - R) < ring) { a = 0.5 + Math.random() * 0.4; s = 2.2; kind = 1; }
+                    else if (d < R - ring) { a = 0.06 + Math.random() * 0.11; kind = 0; }
+                    if (segDist(x, y) < hw) { a = Math.max(a, 0.42 + Math.random() * 0.4); s = 2.1; kind = 2; }
+                    if (a <= 0) continue;
+                    if (Math.random() < 0.06) { a = Math.min(1, a + 0.35); s += 1; }
+                    hgDots.push({
+                        x: x, y: y, s: s, base: a, kind: kind,
+                        ang: Math.atan2(y - cy, x - cx), dist: d,
+                        g: Math.floor(30 + Math.random() * 30), b: Math.floor(30 + Math.random() * 30),
+                        tw: Math.random() < 0.12, phase: Math.random() * Math.PI * 2
+                    });
+                }
+            }
+            return true;
+        }
+
+        function renderHeroGlass(now) {
+            if (!hgCtx) return;
+            const t = (now - hgStart) / 1000;
+            const intro = Math.min(1, t / 1.2);
+            const introEase = 1 - Math.pow(1 - intro, 3);
+            const revealR = introEase * (hgMaxD + 30);
+            const breathe = 0.78 + 0.22 * Math.sin(t * 1.6);
+            const sweep = (t * 0.9) % (Math.PI * 2);
+            const trail = 1.25;
+            hgCtx.clearRect(0, 0, hgW, hgH);
+            for (let i = 0; i < hgDots.length; i++) {
+                const dt = hgDots[i];
+                let introMul = (revealR - dt.dist) / 22;
+                if (introMul <= 0) continue;
+                if (introMul > 1) introMul = 1;
+                let a = dt.base;
+                if (dt.kind === 1) a *= breathe;
+                if (dt.tw) a += 0.35 * Math.sin(t * 3.2 + dt.phase);
+                if (dt.kind !== 2) {
+                    let delta = sweep - dt.ang;
+                    while (delta < 0) delta += Math.PI * 2;
+                    while (delta > Math.PI * 2) delta -= Math.PI * 2;
+                    if (delta < trail) a += 0.55 * (1 - delta / trail) * (dt.kind === 1 ? 0.6 : 1);
+                }
+                a *= introMul;
+                if (a <= 0.02) continue;
+                if (a > 1) a = 1;
+                hgCtx.fillStyle = 'rgba(255,' + dt.g + ',' + dt.b + ',' + a.toFixed(3) + ')';
+                hgCtx.fillRect(dt.x - dt.s / 2, dt.y - dt.s / 2, dt.s, dt.s);
+            }
+        }
+
+        function hgLoop(now) {
+            if (!hgRunning || document.hidden) { hgRunning = false; return; }
+            if (now - hgLast >= 33) { renderHeroGlass(now); hgLast = now; }
+            hgRAF = requestAnimationFrame(hgLoop);
+        }
+
+        function startHeroGlass() {
+            if (!buildHeroGlass()) return;
+            hgStart = performance.now();
+            if (hgReduce) { renderHeroGlass(hgStart + 4000); return; }
+            if (!hgRunning) { hgRunning = true; hgLast = 0; hgRAF = requestAnimationFrame(hgLoop); }
+        }
+
+        let heroGlassTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(heroGlassTimer);
+            heroGlassTimer = setTimeout(() => {
+                if (!buildHeroGlass()) return;
+                if (hgReduce) renderHeroGlass(performance.now() + 4000);
+            }, 150);
+        });
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden && !hgReduce && hgDots.length && !hgRunning) {
+                hgRunning = true; hgLast = 0; hgRAF = requestAnimationFrame(hgLoop);
+            }
+        });
+
+        // ===== Horizonte / esfera pixelada roja saliendo de abajo (decorativo) =====
+        function drawHorizon() {
+            const cv = document.getElementById('horizon-canvas');
+            if (!cv) return;
+            const ctx = cv.getContext('2d');
+            const w = cv.clientWidth, h = cv.clientHeight;
+            if (!w || !h) return;
+            const dpr = window.devicePixelRatio || 1;
+            cv.width = w * dpr; cv.height = h * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            ctx.clearRect(0, 0, w, h);
+            const cx = w / 2;
+            const Rbig = Math.max(w * 0.9, 900);
+            const rimY = h * 0.46;
+            const cy = rimY + Rbig;
+            function rimAt(x) {
+                const dx = x - cx;
+                if (Math.abs(dx) >= Rbig) return null;
+                return cy - Math.sqrt(Rbig * Rbig - dx * dx);
+            }
+            const halo = ctx.createRadialGradient(cx, h, 0, cx, h, h * 0.62);
+            halo.addColorStop(0, 'rgba(255,40,40,0.13)');
+            halo.addColorStop(0.55, 'rgba(255,25,25,0.035)');
+            halo.addColorStop(1, 'rgba(255,0,0,0)');
+            ctx.fillStyle = halo;
+            ctx.fillRect(0, 0, w, h);
+            const step = w < 520 ? 7 : 8;
+            for (let x = step / 2; x < w; x += step) {
+                const ry = rimAt(x);
+                if (ry === null) continue;
+                for (let y = step / 2; y < h; y += step) {
+                    const above = ry - y;
+                    let a = 0; const s = 1.6;
+                    if (above > 0) {
+                        const fall = Math.max(0, 1 - above / (h * 0.5));
+                        if (Math.random() < 0.5 * fall + 0.04) a = (0.05 + Math.random() * 0.5) * fall;
+                    } else {
+                        if (Math.random() < 0.10) a = 0.03 + Math.random() * 0.06;
+                    }
+                    if (a <= 0.015) continue;
+                    if (a > 1) a = 1;
+                    ctx.fillStyle = 'rgba(255,' + Math.floor(25 + Math.random() * 35) + ',' + Math.floor(25 + Math.random() * 35) + ',' + a.toFixed(3) + ')';
+                    ctx.fillRect(x - s / 2, y - s / 2, s, s);
+                }
+            }
+            ctx.save();
+            ctx.beginPath();
+            let started = false;
+            for (let x = 0; x <= w; x += 4) {
+                const ry = rimAt(x);
+                if (ry === null) continue;
+                if (!started) { ctx.moveTo(x, ry); started = true; } else ctx.lineTo(x, ry);
+            }
+            ctx.shadowColor = 'rgba(255,50,50,0.9)';
+            ctx.shadowBlur = 22;
+            ctx.strokeStyle = 'rgba(255,120,120,0.9)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.shadowBlur = 10;
+            ctx.strokeStyle = 'rgba(255,255,255,0.6)';
+            ctx.lineWidth = 1;
+            ctx.stroke();
+            ctx.restore();
+        }
+        let horizonTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(horizonTimer);
+            horizonTimer = setTimeout(drawHorizon, 150);
+        });
+        drawHorizon();
+
         function initApp() {
             initParticles();
             typeLogo(document.getElementById('logoTitle'), '𝐇𝐀𝐂𝐊 [𝐏𝐔𝐑𝐆𝐀𝐓𝐎𝐑𝐘]™|𝐀𝐏𝐈');
             switchPanel('osint', document.querySelector('.panel-btn[data-panel="osint"]'));
+            startHeroGlass();
+            setTimeout(() => { if (!hgDots.length) startHeroGlass(); }, 300);
             maybeStartTutorial();
         }
 
@@ -1025,19 +1237,20 @@
             if (panel === 'osint') {
                 document.getElementById('heroSubtitle').textContent = 'OSINT PURGATORY SEARCH';
                 typeWriter(heroTitle, 'Investiga lo que hay detrás de cualquier dato al instante');
-                currentCategory = 'email';
+                currentCategory = null;
                 renderFilters(osintCategories);
-                renderResults(osintTools.filter(t => t.type === 'email'), 'email');
                 document.getElementById('searchInput').placeholder = 'Selecciona una herramienta y escribe aquí...';
             } else {
                 document.getElementById('heroSubtitle').textContent = 'SMM PURGATORY BOOST';
                 typeWriter(heroTitle, 'Impulsa tus redes sociales al máximo');
-                currentCategory = 'instagram';
+                currentCategory = null;
                 renderFilters(smmCategories);
-                renderResults(smmTools.filter(t => t.type === 'instagram'), 'instagram');
                 document.getElementById('searchInput').placeholder = 'Selecciona una herramienta y escribe aquí...';
             }
             document.getElementById('searchInput').value = '';
+            closeModuleMenu();
+            clearSelectedTool();
+            document.getElementById('resultsContainer').classList.remove('show');
         }
 
         function renderFilters(categoriesArray) {
@@ -1053,20 +1266,121 @@
             });
         }
 
+        let menuCategory = null;
+
         function selectCategory(id, btnElement) {
+            const menuOpen = document.getElementById('moduleMenu').classList.contains('show');
+            if (menuOpen && menuCategory === id) { closeModuleMenu(); return; }
             currentCategory = id;
-            selectedTool = null;
-            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            if (btnElement) btnElement.classList.add('active');
-            const searchInput = document.getElementById('searchInput');
-            searchInput.placeholder = 'Selecciona una herramienta y escribe aquí...';
-            if (searchInput.value.trim() !== '') {
-                performSearch();
-            } else {
-                const db = currentPanel === 'osint' ? osintTools : smmTools;
-                renderResults(db.filter(t => t.type === id), id);
-            }
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.id === id));
+            openModuleMenu(id, btnElement);
         }
+
+        function openModuleMenu(id, btnElement, query = '') {
+            const menu = document.getElementById('moduleMenu');
+            const wrap = document.getElementById('filterWrap');
+            const db = currentPanel === 'osint' ? osintTools : smmTools;
+            let tools = db.filter(t => t.type === id);
+            if (query) {
+                const q = query.toLowerCase();
+                const matches = tools.filter(t => t.name.toLowerCase().includes(q) || t.description.toLowerCase().includes(q));
+                if (matches.length) tools = matches;
+            }
+            const catInfo = [...osintCategories, ...smmCategories].find(c => c.id === id);
+            menu.innerHTML = '';
+            const title = document.createElement('div');
+            title.className = 'module-menu-title';
+            title.textContent = `${catInfo ? catInfo.name : id} · ${tools.length} módulo${tools.length === 1 ? '' : 's'}`;
+            menu.appendChild(title);
+            if (!tools.length) {
+                const empty = document.createElement('div');
+                empty.className = 'module-menu-empty';
+                empty.textContent = 'No hay módulos en esta categoría.';
+                menu.appendChild(empty);
+            }
+            tools.forEach(tool => {
+                const item = document.createElement('button');
+                item.type = 'button';
+                item.className = 'module-item' + (selectedTool && selectedTool.name === tool.name ? ' selected' : '');
+                item.setAttribute('role', 'menuitem');
+                item.innerHTML = `${tool.icon}<span class="mi-text"><span class="mi-name"></span><span class="mi-desc"></span></span>`;
+                item.querySelector('.mi-name').textContent = tool.name;
+                item.querySelector('.mi-desc').textContent = tool.description;
+                item.addEventListener('click', e => { e.stopPropagation(); selectTool(tool); });
+                menu.appendChild(item);
+            });
+            menuCategory = id;
+            menu.classList.add('show');
+            // Colocar el menu justo debajo del boton pulsado, sin salirse del contenedor
+            const btn = btnElement || document.querySelector(`.filter-btn[data-id="${id}"]`);
+            const wrapRect = wrap.getBoundingClientRect();
+            const menuWidth = menu.offsetWidth;
+            let left = (wrapRect.width - menuWidth) / 2;
+            let top = document.getElementById('filterTabs').offsetHeight + 8;
+            if (btn) {
+                const r = btn.getBoundingClientRect();
+                left = r.left - wrapRect.left + r.width / 2 - menuWidth / 2;
+                top = r.bottom - wrapRect.top + 8;
+            }
+            const minLeft = Math.min(0, (wrapRect.width - menuWidth) / 2);
+            left = Math.max(minLeft, Math.min(left, wrapRect.width - menuWidth - minLeft));
+            menu.style.left = left + 'px';
+            // Que el menu nunca se salga de la pantalla: limitar alto y abrir hacia arriba si no cabe
+            const margin = 12;
+            const btnRect = btn ? btn.getBoundingClientRect() : { top: wrapRect.top, bottom: wrapRect.top + top - 8 };
+            const spaceBelow = window.innerHeight - btnRect.bottom - 8 - margin;
+            const spaceAbove = btnRect.top - 8 - margin;
+            menu.style.maxHeight = '';
+            const natural = Math.min(menu.scrollHeight, 340);
+            const openUp = spaceBelow < Math.min(natural, 220) && spaceAbove > spaceBelow;
+            const available = Math.max(140, openUp ? spaceAbove : spaceBelow);
+            menu.style.maxHeight = Math.min(340, available) + 'px';
+            if (openUp) {
+                top = btnRect.top - wrapRect.top - 8 - menu.offsetHeight;
+            }
+            menu.style.top = top + 'px';
+            document.getElementById('mainContent').classList.add('menu-open');
+        }
+
+        function closeModuleMenu() {
+            const menu = document.getElementById('moduleMenu');
+            menu.classList.remove('show');
+            menuCategory = null;
+            document.getElementById('mainContent').classList.remove('menu-open');
+            // La categoria resaltada vuelve a ser la del modulo elegido (o ninguna)
+            currentCategory = selectedTool ? selectedTool.type : null;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.id === currentCategory));
+        }
+
+        function selectTool(tool) {
+            selectedTool = tool;
+            const searchBox = document.getElementById('searchBox');
+            searchBox.classList.toggle('restricted-mode', tool.type === 'id' || tool.type === 'matricula');
+            searchBox.classList.toggle('google-dorking-mode', tool.type === 'full_name');
+            const input = document.getElementById('searchInput');
+            input.placeholder = tool.example || 'Escribe aquí...';
+            document.getElementById('selectedModuleName').textContent = tool.name;
+            document.getElementById('selectedModule').classList.add('show');
+            closeModuleMenu();
+            input.focus({ preventScroll: true });
+        }
+
+        function clearSelectedTool() {
+            selectedTool = null;
+            document.getElementById('searchBox').classList.remove('restricted-mode', 'google-dorking-mode');
+            document.getElementById('searchInput').placeholder = 'Selecciona una herramienta y escribe aquí...';
+            document.getElementById('selectedModule').classList.remove('show');
+            currentCategory = null;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('#filterWrap')) closeModuleMenu();
+        });
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModuleMenu();
+        });
+        window.addEventListener('resize', closeModuleMenu);
 
         function renderResults(results, categoryId, query = '') {
             displayedResults = results;
@@ -1295,7 +1609,7 @@
                     }
                     authParams += '&id=' + encodeURIComponent(accountId);
                 }
-                
+                // Mostrar el indicador justo antes de iniciar la redirección.
                 const searchButton = document.querySelector('.search-box button');
                 if (searchButton) {
                     searchButton.classList.add('is-loading');
@@ -1306,14 +1620,13 @@
                 window.location.href = endpoint + separator + authParams;
                 return;
             }
-            let filtered = db.filter(t => t.type === currentCategory);
-            if (query !== '') {
-                filtered = filtered.filter(t =>
-                    t.name.toLowerCase().includes(query.toLowerCase()) ||
-                    t.description.toLowerCase().includes(query.toLowerCase())
-                );
+            if (!currentCategory) {
+                const tabs = document.getElementById('filterTabs');
+                tabs.classList.add('need-pick');
+                setTimeout(() => tabs.classList.remove('need-pick'), 1500);
+                return;
             }
-            renderResults(filtered, currentCategory, query);
+            setTimeout(() => openModuleMenu(currentCategory, null, query), 0);
         }
 
         document.getElementById('searchInput').addEventListener('keypress', function(e) {
@@ -1347,7 +1660,7 @@
             { target: null, title: 'Bienvenido', text: '<p>Te enseñamos en unos pasos cómo usar las herramientas.</p><p>Puedes volver a verlo cuando quieras con el botón <b>Tutorial</b> de arriba.</p>' },
             { target: '.panel-switch', title: 'Elige el panel', text: '<p><b>OSINT</b> reúne las herramientas de investigación.</p><p><b>SMM</b> reúne los servicios para redes sociales.</p>' },
             { target: '#filterTabs', title: 'Elige una categoría', text: '<p>Filtra las herramientas por tipo de dato: email, teléfono, usuario, dominio…</p><p>Las marcadas como <b>PRIVATE</b> necesitan además un ID de acceso.</p>' },
-            { target: '#resultsGrid .result-card', title: 'Selecciona una herramienta', text: '<p>Pulsa una tarjeta para seleccionarla. Se marcará como <b>SELECCIONADA</b>.</p><p>El campo de búsqueda te mostrará un ejemplo del formato que necesita.</p>' },
+            { target: '#filterTabs', title: 'Selecciona un módulo', text: '<p>Al pulsar una categoría se abre un <b>menú</b> con sus módulos. Elige el que quieras.</p><p>El módulo elegido aparece encima del buscador y el campo te mostrará un ejemplo del formato que necesita.</p>' },
             { target: 'a.updates-btn[href*="token.hackpurgatory.org"]', title: 'Consigue tu token', text: '<p>Para usar las herramientas necesitas un <b>token</b>. Consíguelo gratis pulsando este botón <b>Token</b>.</p><p>Guárdalo: lo necesitarás en cada búsqueda. Es personal, no lo compartas.</p>' },
             { target: '#searchBox', title: 'Escribe el dato y tu token', text: '<p>Escribe el dato en el primer campo y pega tu <b>token</b> en el segundo.</p><p>Si el formato no es correcto, verás un aviso con un ejemplo.</p>' },
             { target: '#agreeBtn', title: 'Acepta y busca', text: '<p>Acepta los términos de uso con este botón y pulsa <b>Buscar</b>.</p><p>Usa las herramientas de forma responsable y solo con datos que tengas derecho a consultar.</p>' },
@@ -1511,7 +1824,7 @@
                 requestAnimationFrame(animate);
             }
             function start() { if (!running) { running = true; animate(); } }
-           
+            // Pausa cuando la pestana no se ve (ahorra bateria)
             document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
             window.addEventListener('resize', () => { if (reduceMotion) { ctx.clearRect(0, 0, width, height); particles.forEach(p => p.draw()); } });
             start();
