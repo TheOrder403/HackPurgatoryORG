@@ -461,6 +461,108 @@
 
         
 
+
+        /* ===== Mejoras de aspecto ===== */
+        header img { width: 40px; height: 40px; object-fit: contain; }
+        .search-box input::placeholder { color: #8a8a8a; }
+        footer { color: #8a8a8a; }
+        .no-results { color: #999; }
+        .updates-footer { color: #888; }
+        .hero-text h2 { vertical-align: top; }
+        /* PRIVATE como etiqueta encima del boton: todas las categorias con el mismo alto */
+        .filter-btn { position: relative; }
+        .filter-btn .private-label { position: absolute; top: -8px; left: 50%; transform: translateX(-50%); margin: 0; font-size: 0.5rem; padding: 2px 6px; background: #1a0000; white-space: nowrap; }
+        .filter-btn.active .private-label { background: #000; color: #ff3333; }
+        .filter-tabs { padding-top: 6px; row-gap: 0.9rem; }
+        @media (min-width: 768px) {
+            header img { width: 50px; height: 50px; }
+        }
+        @media (max-width: 767px) {
+            /* Cabecera compacta: titulo arriba, botones en una sola fila */
+            header { padding: 0.6rem 0.75rem; gap: 0.5rem; }
+            .logo-container { gap: 0.55rem; min-width: 0; }
+            header img { width: 34px; height: 34px; }
+            header h1 { font-size: 0.85rem; letter-spacing: 0.5px; white-space: nowrap; }
+            .header-controls { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0.35rem; }
+            .panel-btn { padding: 0.4rem 0.7rem; font-size: 0.7rem; }
+            .updates-btn { padding: 0.4rem 0.6rem; font-size: 0.7rem; white-space: nowrap; }
+            /* Buscador: cada campo en su propia linea */
+            .search-box { flex-wrap: wrap; padding: 0.3rem; gap: 0; }
+            .search-box input, .search-box select { width: 100% !important; flex: none; }
+            .search-box .token-input, .search-box .id-input, .search-box .country-input { border-left: 0; border-top: 1px solid rgba(255, 51, 51, 0.3); }
+            .search-box button { width: 100%; justify-content: center; margin-top: 0.3rem; }
+            /* FeedBack al final de la pagina, sin tapar las tarjetas */
+            .floating-feedback { position: relative; bottom: auto; right: auto; align-self: center; margin: 0.5rem auto 1rem; order: 1; box-shadow: 0 2px 10px rgba(255, 51, 51, 0.3); }
+            footer { order: 2; }
+        }
+        @media (max-width: 360px) {
+            .panel-btn { padding: 0.35rem 0.55rem; font-size: 0.65rem; }
+            .updates-btn { padding: 0.35rem 0.5rem; font-size: 0.65rem; }
+        }
+
+        /* ===== Cabecera como barra flotante redondeada ===== */
+        header { width: calc(100% - 2rem); max-width: 1180px; margin: 0.9rem auto 0; padding: 0.55rem 1.2rem; border: 1px solid rgba(255, 51, 51, 0.32); border-radius: 16px; background: linear-gradient(90deg, rgba(22, 6, 9, 0.88), rgba(10, 10, 12, 0.88)); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.03); }
+        header .updates-btn { border: none; background: transparent; color: #ddd; font-weight: 500; letter-spacing: 0.3px; padding: 0.45rem 0.9rem; border-radius: 10px; }
+        header .updates-btn::before { display: none; }
+        header .updates-btn:hover { background: rgba(255, 51, 51, 0.1); color: #fff; box-shadow: none; }
+        @media (min-width: 768px) {
+            header { padding: 0.6rem 1.4rem; }
+            header .updates-btn { font-size: 0.9rem; }
+        }
+        @media (max-width: 767px) {
+            header { width: calc(100% - 1rem); margin-top: 0.5rem; padding: 0.55rem 0.7rem; border-radius: 14px; }
+            .header-controls { justify-content: flex-start; }
+            header .updates-btn { padding: 0.4rem 0.7rem; font-size: 0.78rem; }
+            .panel-switch { margin-right: auto; }
+        }
+
+        /* ===== Botones Token y Tutorial con mas presencia ===== */
+        header .hdr-btn { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 1rem; border-radius: 50px; font-weight: 700; letter-spacing: 0.4px; transition: all 0.25s; }
+        header .hdr-btn svg { width: 15px; height: 15px; fill: currentColor; flex: none; }
+        header .hdr-token { color: #ff3333; background: rgba(255, 51, 51, 0.1); border: 1px solid rgba(255, 51, 51, 0.55); box-shadow: 0 0 12px rgba(255, 51, 51, 0.18); }
+        header .hdr-token:hover { background: #ff3333; color: #000; border-color: #ff3333; box-shadow: 0 0 18px rgba(255, 51, 51, 0.5); }
+        header .tut-open-btn { color: #e6e6e6; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.14); }
+        header .tut-open-btn svg { color: #ff5555; }
+        header .tut-open-btn:hover { color: #fff; border-color: rgba(255, 51, 51, 0.6); background: rgba(255, 51, 51, 0.12); }
+        @media (min-width: 768px) { header .hdr-btn { font-size: 0.85rem; } }
+        @media (max-width: 767px) {
+            header .hdr-btn { padding: 0.42rem 0.8rem; font-size: 0.76rem; gap: 0.35rem; }
+            header .hdr-btn svg { width: 13px; height: 13px; }
+        }
+        @media (max-width: 360px) { header .hdr-btn { padding: 0.4rem 0.65rem; font-size: 0.72rem; } }
+
+        /* ===== Tutorial de uso ===== */
+        .tut-open-btn::before { display: none; }
+        .tut-ring { position: fixed; z-index: 25000; border: 2px solid #ff3333; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.78), 0 0 25px rgba(255, 51, 51, 0.6); pointer-events: none; transition: top 0.3s ease, left 0.3s ease, width 0.3s ease, height 0.3s ease; display: none; }
+        .tut-ring.show { display: block; }
+        .tut-ring.no-target { width: 0 !important; height: 0 !important; top: 50% !important; left: 50% !important; border: 0; }
+        .tut-block { position: fixed; inset: 0; z-index: 24999; display: none; }
+        .tut-block.show { display: block; }
+        .tut-card { position: fixed; z-index: 25001; width: 360px; max-width: calc(100vw - 24px); background: linear-gradient(160deg, #140000, #0a0000); border: 2px solid #ff3333; border-radius: 16px; padding: 1.1rem 1.2rem 1rem; box-shadow: 0 20px 60px rgba(255, 51, 51, 0.35); color: #ddd; text-align: left; display: none; animation: fadeIn 0.3s ease; }
+        .tut-card.show { display: block; }
+        .tut-step { font-size: 0.7rem; color: #ff9999; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 0.3rem; }
+        .tut-card h3 { color: #ff3333; font-size: 1.05rem; margin-bottom: 0.45rem; letter-spacing: 0.5px; }
+        .tut-card p { font-size: 0.85rem; line-height: 1.55; color: #ccc; }
+        .tut-card p b { color: #fff; }
+        .tut-card p + p { margin-top: 0.45rem; }
+        .tut-dots { display: flex; gap: 6px; margin: 0.9rem 0 0.8rem; }
+        .tut-dots span { width: 7px; height: 7px; border-radius: 50%; background: #442222; transition: all 0.3s; }
+        .tut-dots span.on { background: #ff3333; width: 20px; border-radius: 4px; box-shadow: 0 0 8px #ff3333; }
+        .tut-actions { display: flex; align-items: center; gap: 0.5rem; }
+        .tut-actions .tut-skip { background: transparent; border: none; color: #888; font-size: 0.8rem; cursor: pointer; padding: 0.5rem 0.2rem; margin-right: auto; }
+        .tut-actions .tut-skip:hover { color: #fff; }
+        .tut-actions button.tut-btn { border-radius: 50px; padding: 0.55rem 1.1rem; font-weight: 700; font-size: 0.8rem; cursor: pointer; transition: all 0.25s; }
+        .tut-actions .tut-prev { background: transparent; border: 1px solid rgba(255, 51, 51, 0.5); color: #ff9999; }
+        .tut-actions .tut-prev:hover { border-color: #ff3333; color: #fff; }
+        .tut-actions .tut-next { background: #ff3333; border: 1px solid #ff3333; color: #000; }
+        .tut-actions .tut-next:hover { background: #ff5555; box-shadow: 0 0 15px rgba(255, 51, 51, 0.5); }
+        @media (max-width: 767px) {
+            .tut-card { left: 12px !important; right: 12px; width: auto; max-width: none; padding: 1rem; }
+            .tut-actions button.tut-btn { padding: 0.7rem 1.1rem; font-size: 0.85rem; }
+            .tut-actions .tut-skip { padding: 0.7rem 0.2rem; }
+        }
+        @media (prefers-reduced-motion: reduce) { .tut-ring { transition: none; } .tut-card { animation: none; } }
+
     </style>
 </head>
 <body>
@@ -549,7 +651,7 @@
     </div>
     <header>
         <div class="logo-container">
-            <img src="https://hackpurgatory.org/data/logo.png" alt="Logo">
+            <img src="https://hackpurgatory.org/data/logo.png" alt="" width="50" height="50">
             <h1 id="logoTitle"></h1>
         </div>
         <div class="header-controls">
@@ -557,8 +659,8 @@
                 <button class="panel-btn active" data-panel="osint" onclick="switchPanel('osint', this)">OSINT</button>
                 <button class="panel-btn" data-panel="smm" onclick="switchPanel('smm', this)">SMM</button>
             </div>
-            <a class="updates-btn" href="https://token.hackpurgatory.org" style="text-decoration:none;">Token</a>
-            <button class="updates-btn" onclick="openUpdates()">Updates</button>
+            <a class="updates-btn hdr-btn hdr-token" href="https://token.hackpurgatory.org" style="text-decoration:none;"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.65 10A6 6 0 1 0 12.65 14H17v4h4v-4h2v-4H12.65zM7 14a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/></svg><span>Token</span></a>
+            <button class="updates-btn hdr-btn tut-open-btn" onclick="openTutorial()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 17h-2v-2h2v2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26A2 2 0 1 0 10 9H8a4 4 0 1 1 8 0c0 .88-.36 1.68-.93 2.25z"/></svg><span>Tutorial</span></button>
         </div>
     </header>
     <main id="mainContent" style="display: none;">
@@ -586,7 +688,7 @@
                     Buscar
                 </button>
             </div>
-            <button class="agree-btn" id="agreeBtn" onclick="agreeTerms()">I agree to the terms of use</button>
+            <button class="agree-btn" id="agreeBtn" onclick="agreeTerms()">Acepto los términos de uso</button>
         </div>
         <div class="results-container" id="resultsContainer">
             <div class="results-header" id="resultsHeader"></div>
@@ -603,6 +705,21 @@
       <a href="/cdn-cgi/l/email-protection#e7c6d0d1c6d5d5d5c2d3d3a7c9c2c6c2d5c8d0c9d5d0c2d3d5d0d7c2d5d1" title="Enviar feedback por email">FeedBack</a>
     </div>
 
+    <!-- Tutorial de uso -->
+    <div class="tut-block" id="tutBlock"></div>
+    <div class="tut-ring" id="tutRing"></div>
+    <div class="tut-card" id="tutCard" role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+        <div class="tut-step" id="tutStep"></div>
+        <h3 id="tutTitle"></h3>
+        <div id="tutText"></div>
+        <div class="tut-dots" id="tutDots"></div>
+        <div class="tut-actions">
+            <button type="button" class="tut-skip" onclick="closeTutorial()">Saltar tutorial</button>
+            <button type="button" class="tut-btn tut-prev" id="tutPrev" onclick="tutorialGo(-1)">Atrás</button>
+            <button type="button" class="tut-btn tut-next" id="tutNext" onclick="tutorialGo(1)">Siguiente</button>
+        </div>
+    </div>
+
     <div class="format-toast" id="formatToast">
         <div class="format-toast-icon">!</div>
         <div class="format-toast-content">
@@ -614,7 +731,7 @@
     <div class="updates-overlay" id="updatesOverlay">
         <div class="updates-box">
             <div class="updates-header">
-                <h2>Updates</h2>
+                <h2>Novedades</h2>
                 <button class="updates-close" onclick="closeUpdates()">✕</button>
             </div>
             <div class="updates-body">
@@ -662,6 +779,7 @@
         let displayedQuery = '';
         let resultsPage = 0;
         const mobilePageSize = 5;
+        const desktopPageSize = 15;
 
         const osintTools = [
             { name: "Email SEON", description: "Búsqueda en +1200 sitios por email", endpoint: "https://seon.hackpurgatory.org/raw?value={value}", type: "email", inputType: "email", example: "john@gmail.com", icon: `<svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>` },
@@ -838,31 +956,54 @@
         ];
 
         function typeLogo(element, text, speed = 80) {
+            // Array.from no parte las letras especiales (negritas unicode)
+            const chars = Array.from(text);
             element.textContent = '';
             let i = 0;
             const interval = setInterval(() => {
-                if (i < text.length) {
-                    element.textContent += text.charAt(i);
+                if (i < chars.length) {
+                    element.textContent += chars[i];
                     i++;
                 } else {
                     clearInterval(interval);
-                    element.innerHTML += '<span class="typing-cursor">|</span>';
                 }
             }, speed);
         }
+
+        // Reserva el alto del titulo completo para que la pagina no salte al escribirse
+        let heroFullText = '';
+        function reserveHeroHeight(element, text) {
+            heroFullText = text;
+            const clone = element.cloneNode(false);
+            clone.removeAttribute('id');
+            clone.style.cssText = 'position:absolute;visibility:hidden;left:0;right:0;min-height:0;animation:none;';
+            clone.innerHTML = '';
+            clone.textContent = text;
+            clone.insertAdjacentHTML('beforeend', '<span class="typing-cursor">|</span>');
+            element.parentElement.appendChild(clone);
+            element.style.minHeight = clone.offsetHeight + 'px';
+            clone.remove();
+        }
+        window.addEventListener('resize', () => {
+            const h = document.getElementById('heroTitle');
+            if (heroFullText && h) reserveHeroHeight(h, heroFullText);
+        });
 
         function initApp() {
             initParticles();
             typeLogo(document.getElementById('logoTitle'), '𝐇𝐀𝐂𝐊 [𝐏𝐔𝐑𝐆𝐀𝐓𝐎𝐑𝐘]™|𝐀𝐏𝐈');
             switchPanel('osint', document.querySelector('.panel-btn[data-panel="osint"]'));
+            maybeStartTutorial();
         }
 
         function typeWriter(element, text, i = 0) {
             clearInterval(typingInterval);
+            if (element.id === 'heroTitle') reserveHeroHeight(element, text);
+            const chars = Array.from(text);
             element.textContent = '';
             typingInterval = setInterval(() => {
-                if (i < text.length) {
-                    element.textContent += text.charAt(i);
+                if (i < chars.length) {
+                    element.textContent += chars[i];
                     i++;
                 } else {
                     clearInterval(typingInterval);
@@ -942,7 +1083,7 @@
             const noResults = document.getElementById('noResults');
             const pagination = document.getElementById('resultsPagination');
             const isMobile = window.matchMedia('(max-width: 767px)').matches;
-            const pageSize = isMobile ? mobilePageSize : displayedResults.length;
+            const pageSize = isMobile ? mobilePageSize : desktopPageSize;
             const totalPages = Math.max(1, Math.ceil(displayedResults.length / Math.max(pageSize, 1)));
 
             resultsPage = Math.min(resultsPage, totalPages - 1);
@@ -960,11 +1101,12 @@
 
             grid.style.display = 'grid';
             noResults.style.display = 'none';
-            header.textContent = `Mostrando ${displayedResults.length} herramienta(s) para "${displayedCategory}" ${displayedQuery ? `| Búsqueda: "${displayedQuery}"` : ''}`;
+            const catInfo = [...osintCategories, ...smmCategories].find(c => c.id === displayedCategory);
+            const catName = catInfo ? catInfo.name : displayedCategory;
+            const n = displayedResults.length;
+            header.textContent = `${n} herramienta${n === 1 ? '' : 's'} de ${catName}${displayedQuery ? ` · búsqueda «${displayedQuery}»` : ''}`;
 
-            const visibleResults = isMobile
-                ? displayedResults.slice(resultsPage * mobilePageSize, (resultsPage + 1) * mobilePageSize)
-                : displayedResults;
+            const visibleResults = displayedResults.slice(resultsPage * pageSize, (resultsPage + 1) * pageSize);
 
             visibleResults.forEach(tool => {
                 const card = document.createElement('a');
@@ -997,7 +1139,7 @@
                 grid.appendChild(card);
             });
 
-            if (isMobile && displayedResults.length > mobilePageSize) {
+            if (displayedResults.length > pageSize) {
                 pagination.style.display = 'flex';
                 if (resultsPage > 0) {
                     const previousButton = document.createElement('button');
@@ -1093,7 +1235,7 @@
             termsAgreed = true;
             const agreeBtn = document.getElementById('agreeBtn');
             agreeBtn.classList.add('agreed');
-            agreeBtn.textContent = 'Terms accepted';
+            agreeBtn.textContent = 'Términos aceptados';
         }
 
         function performSearch() {
@@ -1153,7 +1295,7 @@
                     }
                     authParams += '&id=' + encodeURIComponent(accountId);
                 }
-                // Mostrar el indicador justo antes de iniciar la redirección.
+                
                 const searchButton = document.querySelector('.search-box button');
                 if (searchButton) {
                     searchButton.classList.add('is-loading');
@@ -1198,6 +1340,117 @@
             }
         });
 
+
+        // ===== Tutorial de uso =====
+        const TUTORIAL_KEY = 'hp_tools_tutorial_v2';
+        const tutorialSteps = [
+            { target: null, title: 'Bienvenido', text: '<p>Te enseñamos en unos pasos cómo usar las herramientas.</p><p>Puedes volver a verlo cuando quieras con el botón <b>Tutorial</b> de arriba.</p>' },
+            { target: '.panel-switch', title: 'Elige el panel', text: '<p><b>OSINT</b> reúne las herramientas de investigación.</p><p><b>SMM</b> reúne los servicios para redes sociales.</p>' },
+            { target: '#filterTabs', title: 'Elige una categoría', text: '<p>Filtra las herramientas por tipo de dato: email, teléfono, usuario, dominio…</p><p>Las marcadas como <b>PRIVATE</b> necesitan además un ID de acceso.</p>' },
+            { target: '#resultsGrid .result-card', title: 'Selecciona una herramienta', text: '<p>Pulsa una tarjeta para seleccionarla. Se marcará como <b>SELECCIONADA</b>.</p><p>El campo de búsqueda te mostrará un ejemplo del formato que necesita.</p>' },
+            { target: 'a.updates-btn[href*="token.hackpurgatory.org"]', title: 'Consigue tu token', text: '<p>Para usar las herramientas necesitas un <b>token</b>. Consíguelo gratis pulsando este botón <b>Token</b>.</p><p>Guárdalo: lo necesitarás en cada búsqueda. Es personal, no lo compartas.</p>' },
+            { target: '#searchBox', title: 'Escribe el dato y tu token', text: '<p>Escribe el dato en el primer campo y pega tu <b>token</b> en el segundo.</p><p>Si el formato no es correcto, verás un aviso con un ejemplo.</p>' },
+            { target: '#agreeBtn', title: 'Acepta y busca', text: '<p>Acepta los términos de uso con este botón y pulsa <b>Buscar</b>.</p><p>Usa las herramientas de forma responsable y solo con datos que tengas derecho a consultar.</p>' },
+            { target: '.floating-feedback', title: '¡Listo!', text: '<p>Si algo falla o tienes una sugerencia, escríbenos desde <b>FeedBack</b>.</p>' }
+        ];
+        let tutorialIndex = 0;
+        let tutorialOpen = false;
+
+        function maybeStartTutorial() {
+            let seen = false;
+            try { seen = localStorage.getItem(TUTORIAL_KEY) === '1'; } catch (e) {}
+            if (!seen) setTimeout(openTutorial, 700);
+        }
+
+        function openTutorial() {
+            if (document.getElementById('termsModal').classList.contains('hidden') === false) return;
+            closeUpdates();
+            tutorialIndex = 0;
+            tutorialOpen = true;
+            document.getElementById('tutBlock').classList.add('show');
+            document.getElementById('tutRing').classList.add('show');
+            document.getElementById('tutCard').classList.add('show');
+            renderTutorialStep();
+        }
+
+        function closeTutorial() {
+            tutorialOpen = false;
+            try { localStorage.setItem(TUTORIAL_KEY, '1'); } catch (e) {}
+            ['tutBlock', 'tutRing', 'tutCard'].forEach(id => document.getElementById(id).classList.remove('show'));
+        }
+
+        function tutorialGo(dir) {
+            const next = tutorialIndex + dir;
+            if (next >= tutorialSteps.length) { closeTutorial(); return; }
+            if (next < 0) return;
+            tutorialIndex = next;
+            renderTutorialStep();
+        }
+
+        function tutorialTarget() {
+            const step = tutorialSteps[tutorialIndex];
+            if (!step.target) return null;
+            const el = document.querySelector(step.target);
+            if (!el) return null;
+            const r = el.getBoundingClientRect();
+            return (r.width > 0 && r.height > 0) ? el : null;
+        }
+
+        function renderTutorialStep() {
+            const step = tutorialSteps[tutorialIndex];
+            document.getElementById('tutStep').textContent = 'Paso ' + (tutorialIndex + 1) + ' de ' + tutorialSteps.length;
+            document.getElementById('tutTitle').textContent = step.title;
+            document.getElementById('tutText').innerHTML = step.text;
+            document.getElementById('tutDots').innerHTML = tutorialSteps.map((_, i) => '<span class="' + (i === tutorialIndex ? 'on' : '') + '"></span>').join('');
+            document.getElementById('tutPrev').style.display = tutorialIndex === 0 ? 'none' : '';
+            document.getElementById('tutNext').textContent = tutorialIndex === tutorialSteps.length - 1 ? 'Empezar' : 'Siguiente';
+            const el = tutorialTarget();
+            if (el) el.scrollIntoView({ block: 'center', behavior: 'auto' });
+            positionTutorial();
+            document.getElementById('tutNext').focus({ preventScroll: true });
+        }
+
+        function positionTutorial() {
+            if (!tutorialOpen) return;
+            const ring = document.getElementById('tutRing');
+            const card = document.getElementById('tutCard');
+            const el = tutorialTarget();
+            const vw = window.innerWidth, vh = window.innerHeight, gap = 14, pad = 8;
+            const isMobile = vw < 768;
+            card.style.top = card.style.bottom = card.style.left = '';
+            if (!el) {
+                ring.classList.add('no-target');
+                card.style.top = Math.max(12, (vh - card.offsetHeight) / 2) + 'px';
+                if (!isMobile) card.style.left = Math.max(12, (vw - card.offsetWidth) / 2) + 'px';
+                return;
+            }
+            ring.classList.remove('no-target');
+            const r = el.getBoundingClientRect();
+            ring.style.top = (r.top - pad) + 'px';
+            ring.style.left = (r.left - pad) + 'px';
+            ring.style.width = (r.width + pad * 2) + 'px';
+            ring.style.height = (r.height + pad * 2) + 'px';
+            const ch = card.offsetHeight, cw = card.offsetWidth;
+            let top;
+            if (r.bottom + pad + gap + ch <= vh - 12) top = r.bottom + pad + gap;
+            else if (r.top - pad - gap - ch >= 12) top = r.top - pad - gap - ch;
+            else top = r.top + r.height / 2 < vh / 2 ? vh - ch - 12 : 12;
+            card.style.top = Math.max(12, top) + 'px';
+            if (!isMobile) {
+                const left = Math.min(Math.max(12, r.left + r.width / 2 - cw / 2), vw - cw - 12);
+                card.style.left = left + 'px';
+            }
+        }
+
+        window.addEventListener('resize', positionTutorial);
+        window.addEventListener('scroll', positionTutorial, { passive: true });
+        document.addEventListener('keydown', function(e) {
+            if (!tutorialOpen) return;
+            if (e.key === 'Escape') closeTutorial();
+            else if (e.key === 'ArrowRight') tutorialGo(1);
+            else if (e.key === 'ArrowLeft') tutorialGo(-1);
+        });
+
         function initParticles() {
             const canvas = document.getElementById('particles-canvas');
             const ctx = canvas.getContext('2d');
@@ -1211,7 +1464,9 @@
             }
             window.addEventListener('resize', resizeCanvas);
             resizeCanvas();
-            const PARTICLE_COUNT = 80;
+            const isSmall = window.matchMedia('(max-width: 767px)').matches;
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const PARTICLE_COUNT = reduceMotion ? 20 : (isSmall ? 35 : 80);
             const MAX_SPEED = 2.0;
             const MIN_SPEED = 0.6;
             const SIZE_MIN = 2;
@@ -1238,19 +1493,28 @@
                     ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
                     ctx.fillStyle = `rgba(255, 0, 0, ${this.opacity})`;
                     ctx.fill();
-                    ctx.shadowColor = 'rgba(255, 0, 0, 0.2)';
-                    ctx.shadowBlur = 10;
-                    ctx.fill();
-                    ctx.shadowBlur = 0;
+                    if (!isSmall) {
+                        ctx.shadowColor = 'rgba(255, 0, 0, 0.2)';
+                        ctx.shadowBlur = 10;
+                        ctx.fill();
+                        ctx.shadowBlur = 0;
+                    }
                 }
             }
             for (let i = 0; i < PARTICLE_COUNT; i++) particles.push(new Particle());
+            let running = false;
             function animate() {
+                if (document.hidden) { running = false; return; }
                 ctx.clearRect(0, 0, width, height);
-                for (let p of particles) { p.update(); p.draw(); }
+                for (let p of particles) { if (!reduceMotion) p.update(); p.draw(); }
+                if (reduceMotion) { running = false; return; }
                 requestAnimationFrame(animate);
             }
-            animate();
+            function start() { if (!running) { running = true; animate(); } }
+           
+            document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+            window.addEventListener('resize', () => { if (reduceMotion) { ctx.clearRect(0, 0, width, height); particles.forEach(p => p.draw()); } });
+            start();
         }
     </script>
 </body>
