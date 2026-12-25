@@ -37,7 +37,7 @@
   "email": "report@hackpurgatory.org",
   "sameAs": [
     "https://t.me/HackPurgatory",
-    "https://discord.gg/8TxjGVHaf",
+    "https://discord.gg/pRSTnb9A7j",
     "https://www.linkedin.com/in/hackpurgatory",
 	"https://x.com/HackPurgatoryZ",
 	"https://www.instagram.com/hackpurgatory"
@@ -1867,13 +1867,32 @@ body::before { display: none !important; }
   const closePushBtn = byId('closePushUrgent');
   const dismissPushBtn = byId('dismissPushUrgent');
   const moreInfoBtn = byId('moreInfoPush');
-  const showUrgentPush = () => pushOverlay && pushOverlay.classList.add('show');
-  const hideUrgentPush = () => pushOverlay && pushOverlay.classList.remove('show');
+  // Cambia v1 por v2 cuando quieras que el aviso vuelva a salir a todos
+  const PUSH_KEY = 'hp_aviso_visto_v1';
+  const pushSeen = () => {
+    try { return localStorage.getItem(PUSH_KEY) === '1'; } catch (e) { return false; }
+  };
+  const showUrgentPush = () => {
+    if (pushOverlay && !pushSeen()) pushOverlay.classList.add('show');
+  };
+  const hideUrgentPush = () => {
+    if (!pushOverlay) return;
+    pushOverlay.classList.remove('show');
+    try { localStorage.setItem(PUSH_KEY, '1'); } catch (e) {}
+  };
 
   if (closePushBtn) closePushBtn.addEventListener('click', hideUrgentPush);
   if (dismissPushBtn) dismissPushBtn.addEventListener('click', hideUrgentPush);
   if (moreInfoBtn) moreInfoBtn.addEventListener('click', () => alert("."));
-  setTimeout(showUrgentPush, 4000);
+  if (pushOverlay) {
+    pushOverlay.addEventListener('click', (e) => {
+      if (e.target === pushOverlay) hideUrgentPush();
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && pushOverlay && pushOverlay.classList.contains('show')) hideUrgentPush();
+  });
+  if (!pushSeen()) setTimeout(showUrgentPush, 4000);
 
 
   const runes = document.querySelectorAll('#runes-container .rune');
@@ -3179,6 +3198,403 @@ nav .menu-toggle { display: none !important; }
   window.addEventListener('load', () => {
     if (startWhenEntryIsComplete()) observer.disconnect();
   }, { once: true });
+})();
+</script>
+
+
+<style id="hp-ascii-radar-style">
+/* Radar ASCII: oculta el radar antiguo y deja solo las etiquetas */
+.radar-shell .radar-grid,
+.radar-shell .radar-sweep,
+.radar-shell .radar-ring,
+.radar-shell .radar-crosshair,
+.radar-shell .radar-center,
+.radar-shell .radar-blip,
+.radar-shell .callout-line { display: none !important; }
+.radar-shell::before, .radar-shell::after { content: none !important; display: none !important; }
+.radar-shell #hp-ascii-radar {
+  position: absolute !important;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1 !important;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.radar-shell #hp-radar-links {
+  position: absolute !important;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: visible;
+  z-index: 9 !important;
+  pointer-events: none;
+}
+#hp-radar-links .hp-link-line {
+  stroke: rgba(255,80,92,.85);
+  stroke-width: 1;
+  fill: none;
+  filter: drop-shadow(0 0 3px rgba(255,45,58,.7));
+}
+#hp-radar-links .hp-link-start { fill: #ff5965; }
+#hp-radar-links .hp-link-ring {
+  fill: none;
+  stroke: #ff5965;
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hpTargetPulse 2.4s ease-in-out infinite;
+}
+#hp-radar-links .hp-link-ring:nth-of-type(2) { animation-delay: .8s; }
+@keyframes hpTargetPulse {
+  0%, 100% { opacity: .55; transform: scale(.85); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hp-radar-links .hp-link-ring { animation: none; }
+}
+</style>
+<script id="hp-ascii-radar">
+(() => {
+  const shell = document.querySelector('.radar-shell');
+  if (!shell) return;
+
+  // Posición de cada punto dentro del radar (0 a 1) y la etiqueta que lo señala
+  const targets = [
+    { x: 0.62, y: 0.34, callout: '.callout-telegram' },
+    { x: 0.36, y: 0.56, callout: '.callout-network' },
+    { x: 0.68, y: 0.66, callout: '.callout-web' }
+  ];
+
+  const canvas = document.createElement('canvas');
+  canvas.id = 'hp-ascii-radar';
+  canvas.setAttribute('aria-hidden', 'true');
+  shell.prepend(canvas);
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const SVG = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.id = 'hp-radar-links';
+  svg.setAttribute('aria-hidden', 'true');
+  shell.appendChild(svg);
+
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const RAMP = ' .:-=+*#%@';
+  const TRAIL = 1.15;          // longitud de la estela del barrido (radianes)
+  const PERIOD = 4800;         // una vuelta cada 4,8 s
+  let W = 0, H = 0, dpr = 1, font = 9, cellW = 6, cellH = 10;
+  let cells = [];
+  const hit = targets.map(() => -1e9);
+
+  function hash(a, b) {
+    let h = (a * 374761393 + b * 668265263) | 0;
+    h = (h ^ (h >>> 13)) * 1274126177;
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967295;
+  }
+
+  function layout() {
+    const r = shell.getBoundingClientRect();
+    W = r.width; H = r.height;
+    if (!W || !H) return;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    font = Math.max(7, Math.round(W / 29));
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.font = `${font}px ui-monospace, SFMono-Regular, Consolas, monospace`;
+    cellW = ctx.measureText('M').width;
+    cellH = font * 1.12;
+
+    const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 1;
+    const ringTol = (cellH * 0.5) / R;
+    cells = [];
+    for (let iy = 0, y = cellH / 2; y < H; iy++, y += cellH) {
+      for (let ix = 0, x = cellW / 2; x < W; ix++, x += cellW) {
+        const dx = x - cx, dy = y - cy;
+        const rr = Math.hypot(dx, dy) / R;
+        if (rr > 0.985) continue;
+        let ch = '', a = 0;
+        if (Math.abs(dy) < cellH / 2 && Math.abs(dx) < cellW / 2) { ch = '+'; a = .9; }
+        else if (Math.abs(dy) < cellH / 2) { ch = '-'; a = .28; }
+        else if (Math.abs(dx) < cellW / 2) { ch = '|'; a = .28; }
+        else if (rr > 0.94) { ch = 'o'; a = .5; }
+        else if (Math.abs(rr - 0.64) < ringTol || Math.abs(rr - 0.32) < ringTol) { ch = '.'; a = .45; }
+        else if (hash(ix, iy) < 0.07) { ch = '.'; a = .13; }
+        cells.push({ x, y, ang: Math.atan2(dy, dx), ch, a });
+      }
+    }
+    drawLinks();
+  }
+
+  function drawLinks() {
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    const s = shell.getBoundingClientRect();
+    svg.setAttribute('viewBox', `0 0 ${s.width} ${s.height}`);
+    targets.forEach((t) => {
+      const box = shell.querySelector(t.callout + ' .callout-content') ||
+                  shell.querySelector(t.callout);
+      if (!box) return;
+      const b = box.getBoundingClientRect();
+      const left = b.left - s.left, top = b.top - s.top;
+      const right = left + b.width, bottom = top + b.height;
+      const bx = t.x * s.width, by = t.y * s.height;
+      // Punto del borde de la etiqueta más cercano al objetivo
+      let px = Math.min(Math.max(bx, left), right);
+      let py = Math.min(Math.max(by, top), bottom);
+      if (px === bx && py === by) { px = (left + right) / 2; py = bottom; }
+      const len = Math.hypot(bx - px, by - py);
+      const ringR = 6.5;
+      if (len <= ringR + 2) return;
+      const ex = bx - (bx - px) / len * ringR, ey = by - (by - py) / len * ringR;
+
+      const line = document.createElementNS(SVG, 'line');
+      line.setAttribute('class', 'hp-link-line');
+      line.setAttribute('x1', px); line.setAttribute('y1', py);
+      line.setAttribute('x2', ex); line.setAttribute('y2', ey);
+      const start = document.createElementNS(SVG, 'circle');
+      start.setAttribute('class', 'hp-link-start');
+      start.setAttribute('cx', px); start.setAttribute('cy', py); start.setAttribute('r', 1.8);
+      const ring = document.createElementNS(SVG, 'circle');
+      ring.setAttribute('class', 'hp-link-ring');
+      ring.setAttribute('cx', bx); ring.setAttribute('cy', by); ring.setAttribute('r', ringR);
+      svg.append(line, start, ring);
+    });
+  }
+
+  function draw(now) {
+    if (!W) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.font = `${font}px ui-monospace, SFMono-Regular, Consolas, monospace`;
+    const TAU = Math.PI * 2;
+    const sweep = reduceMotion ? -Math.PI / 4 : ((now % PERIOD) / PERIOD) * TAU - Math.PI;
+
+    for (const c of cells) {
+      let diff = (sweep - c.ang) % TAU;
+      if (diff < 0) diff += TAU;
+      let ch = c.ch, a = c.a, color = '255,89,101';
+      if (diff < TRAIL) {
+        const k = 1 - diff / TRAIL;
+        const s = RAMP[Math.max(1, Math.round(k * (RAMP.length - 1)))];
+        if (k * 0.95 > a) { ch = s; a = 0.18 + k * 0.82; }
+        if (diff < 0.05) color = '255,205,210';
+      }
+      if (!ch) continue;
+      ctx.fillStyle = `rgba(${color},${a.toFixed(3)})`;
+      ctx.fillText(ch, c.x, c.y);
+    }
+
+    // Objetivos: se encienden cuando el barrido pasa por encima
+    const cx = W / 2, cy = H / 2;
+    ctx.font = `bold ${Math.round(font * 1.35)}px ui-monospace, SFMono-Regular, Consolas, monospace`;
+    targets.forEach((t, i) => {
+      const x = t.x * W, y = t.y * H;
+      let d = (sweep - Math.atan2(y - cy, x - cx)) % TAU;
+      if (d < 0) d += TAU;
+      if (d < 0.08) hit[i] = now;
+      const glow = reduceMotion ? 1 : Math.exp(-(now - hit[i]) / 1400);
+      ctx.shadowColor = 'rgba(255,45,60,.9)';
+      ctx.shadowBlur = 4 + glow * 10;
+      ctx.fillStyle = `rgba(255,${Math.round(110 + glow * 110)},${Math.round(120 + glow * 100)},${(0.6 + glow * 0.4).toFixed(3)})`;
+      ctx.fillText('@', x, y);
+      ctx.shadowBlur = 0;
+    });
+  }
+
+  let visible = true, last = 0;
+  function loop(now) {
+    if (visible && now - last > 33) { draw(now); last = now; }
+    if (!reduceMotion) requestAnimationFrame(loop);
+  }
+
+  layout();
+  if (reduceMotion) draw(0); else requestAnimationFrame(loop);
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((e) => { visible = e[0].isIntersecting; }).observe(shell);
+  }
+  const relayout = () => { layout(); if (reduceMotion) draw(0); };
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(relayout);
+    ro.observe(shell);
+    shell.querySelectorAll('.radar-callout').forEach((el) => ro.observe(el));
+  }
+  window.addEventListener('resize', relayout, { passive: true });
+  window.addEventListener('load', relayout, { once: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(relayout);
+})();
+</script>
+
+
+<style id="hp-cursor-glow-tilt-progress-style">
+/* 9. Barra de progreso de lectura */
+#hp-read-progress {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 50000;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #8f0f1c, #ff3b48 70%, #ffb3b9);
+  box-shadow: 0 0 10px rgba(255,50,65,.75), 0 0 2px rgba(255,120,130,.9);
+}
+
+/* 1. Luz que sigue al ratón (solo con ratón) */
+#hp-cursor-glow {
+  position: fixed;
+  left: 0; top: 0;
+  width: 560px; height: 560px;
+  margin: -280px 0 0 -280px;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,40,55,.16) 0%, rgba(255,40,55,.07) 32%, transparent 68%);
+  opacity: 0;
+  transition: opacity .4s ease;
+  will-change: transform;
+}
+#hp-cursor-glow.on { opacity: 1; }
+.hp-glow { position: relative; }
+.hp-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(260px circle at var(--hp-mx, 50%) var(--hp-my, 50%),
+              rgba(255,90,102,.95), rgba(255,45,60,.35) 35%, transparent 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+.hp-glow.hp-lit::after { opacity: 1; }
+
+/* 2. Inclinación 3D */
+.hp-tilt {
+  transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease !important;
+  will-change: transform;
+}
+.hp-tilt.hp-tilting {
+  transition: transform .08s linear, box-shadow .3s ease !important;
+  box-shadow: 0 18px 40px rgba(0,0,0,.45), 0 0 26px rgba(255,35,50,.12) !important;
+}
+
+@media (hover: none), (pointer: coarse) {
+  #hp-cursor-glow { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #hp-cursor-glow { display: none; }
+  .hp-tilt { transform: none !important; }
+}
+</style>
+<script id="hp-cursor-glow-tilt-progress">
+(() => {
+  // 9. Barra de progreso de lectura
+  const bar = document.createElement('div');
+  bar.id = 'hp-read-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(bar);
+  let ticking = false;
+  const updateBar = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    bar.style.transform = `scaleX(${p})`;
+    ticking = false;
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(updateBar); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  updateBar();
+
+  // 1 y 2 solo con ratón y sin "reducir movimiento"
+  const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!fine || reduce) return;
+
+  // 1. Luz que sigue al ratón + borde que se ilumina
+  const glow = document.createElement('div');
+  glow.id = 'hp-cursor-glow';
+  glow.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(glow);
+
+  const GLOW_SEL = [
+    'main > section', '.command-deck', '.feature', '.hp-api-card',
+    '.stats-panel', '.hp-report-source', '.hp-report-category',
+    '.hp-channel-panel', '.info-network'
+  ].join(',');
+  const glowEls = [...document.querySelectorAll(GLOW_SEL)];
+  glowEls.forEach((el) => el.classList.add('hp-glow'));
+
+  let mx = -9999, my = -9999, frame = 0;
+  const paint = () => {
+    frame = 0;
+    glow.style.transform = `translate(${mx}px, ${my}px)`;
+    for (const el of glowEls) {
+      const r = el.getBoundingClientRect();
+      const near = mx > r.left - 120 && mx < r.right + 120 &&
+                   my > r.top - 120 && my < r.bottom + 120;
+      el.classList.toggle('hp-lit', near);
+      if (near) {
+        el.style.setProperty('--hp-mx', (mx - r.left) + 'px');
+        el.style.setProperty('--hp-my', (my - r.top) + 'px');
+      }
+    }
+  };
+  document.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    mx = e.clientX; my = e.clientY;
+    glow.classList.add('on');
+    if (!frame) frame = requestAnimationFrame(paint);
+  }, { passive: true });
+  window.addEventListener('scroll', () => {
+    if (!frame && mx > -9999) frame = requestAnimationFrame(paint);
+  }, { passive: true });
+  document.addEventListener('mouseleave', () => {
+    glow.classList.remove('on');
+    glowEls.forEach((el) => el.classList.remove('hp-lit'));
+  });
+
+  // 2. Inclinación 3D de las tarjetas
+  const TILT_SEL = [
+    '.feature', '.hp-api-card', '.stats-panel',
+    '.hp-report-source', '.hp-report-category', '.hp-channel-panel'
+  ].join(',');
+  const MAX = 6; // grados
+  document.querySelectorAll(TILT_SEL).forEach((el) => {
+    el.classList.add('hp-tilt');
+    let raf = 0;
+    el.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const r = el.getBoundingClientRect();
+        const px = (e.clientX - r.left) / r.width - 0.5;
+        const py = (e.clientY - r.top) / r.height - 0.5;
+        // Las tarjetas grandes se inclinan menos
+        const k = Math.min(1, 320 / Math.max(r.width, r.height));
+        const max = MAX * Math.max(0.35, k);
+        el.classList.add('hp-tilting');
+        el.style.transform =
+          `perspective(900px) rotateX(${(-py * max).toFixed(2)}deg) ` +
+          `rotateY(${(px * max).toFixed(2)}deg) translateY(-3px)`;
+      });
+    });
+    el.addEventListener('pointerleave', () => {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      el.classList.remove('hp-tilting');
+      el.style.transform = '';
+    });
+  });
 })();
 </script>
 
