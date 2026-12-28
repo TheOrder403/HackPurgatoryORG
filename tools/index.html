@@ -1691,6 +1691,21 @@
                     form.submit();
                     return;
                 }
+                // SMM: POST con la ruta en el cuerpo -> URL limpia de un solo uso (ephemeral). El token no lo usa el hub SMM pero se envia por consistencia.
+                if (currentPanel === 'smm') {
+                    const u = new URL(endpoint);
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = u.origin + '/prepare';
+                    const add = (k, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; form.appendChild(i); };
+                    add('endpoint', u.pathname + u.search);
+                    add('token', token);
+                    document.body.appendChild(form);
+                    const sb = document.querySelector('.search-box button');
+                    if (sb) { sb.classList.add('is-loading'); sb.disabled = true; sb.innerHTML = '<span class="loading-spinner" aria-hidden="true"></span><span>Conectando</span>'; }
+                    form.submit();
+                    return;
+                }
                 const separator = endpoint.includes('?') ? '&' : '?';
                 let authParams = 'token=' + encodeURIComponent(token);
                 if (selectedTool.type === 'id' || selectedTool.type === 'matricula') {
