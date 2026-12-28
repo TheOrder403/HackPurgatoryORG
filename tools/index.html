@@ -1675,6 +1675,22 @@
                     setTimeout(() => { tokenInput.style.borderBottom = ''; }, 1500);
                     return;
                 }
+                // Dorking (full_name): POST con el token en el cuerpo -> el server responde 303 a una URL limpia de un solo uso
+                if (selectedTool.type === 'full_name') {
+                    const base = new URL(selectedTool.endpoint);
+                    const form = document.createElement('form');
+                    form.method = 'POST';
+                    form.action = base.origin + '/prepare';
+                    const add = (k, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; form.appendChild(i); };
+                    add('name', query);
+                    add('country', document.getElementById('googleCountryInput').value);
+                    add('token', token);
+                    document.body.appendChild(form);
+                    const sb = document.querySelector('.search-box button');
+                    if (sb) { sb.classList.add('is-loading'); sb.disabled = true; sb.innerHTML = '<span class="loading-spinner" aria-hidden="true"></span><span>Conectando</span>'; }
+                    form.submit();
+                    return;
+                }
                 const separator = endpoint.includes('?') ? '&' : '?';
                 let authParams = 'token=' + encodeURIComponent(token);
                 if (selectedTool.type === 'id' || selectedTool.type === 'matricula') {
