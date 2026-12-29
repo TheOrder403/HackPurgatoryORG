@@ -88,7 +88,7 @@
         .search-box input { flex: 1; background: transparent; border: none; color: #fff; font-size: 0.95rem; padding: 0.8rem; outline: none; text-align: left; }
         .search-box input::placeholder { color: #666; }
         .search-box .token-input,
-        .search-box .id-input, .search-box .country-input { display: none; min-width: 0; border-left: 1px solid rgba(255, 51, 51, 0.3); }
+        .search-box .id-input, .search-box .country-input, .search-box .phone-country-input { display: none; min-width: 0; border-left: 1px solid rgba(255, 51, 51, 0.3); }
         .search-box.google-dorking-mode .country-input { display: block; width: 25%; color: #fff; background: #111; padding: 0.8rem; border-top: 0; border-right: 0; border-bottom: 0; }
         .search-box.google-dorking-mode #searchInput,
         .search-box.google-dorking-mode .token-input { width: 32%; }
@@ -105,6 +105,11 @@
         .search-box.restricted-mode #searchInput,
         .search-box.restricted-mode .token-input,
         .search-box.restricted-mode .id-input { width: 33.333%; }
+        .search-box.phone-mode .phone-country-input { display: block; width: 26%; color: #fff; background: #111; padding: 0.8rem; border-top: 0; border-right: 0; border-bottom: 0; }
+        .search-box.phone-mode #searchInput { width: 40%; }
+        .search-box.phone-mode .token-input { width: 34%; }
+        .search-box .phone-country-input option { background: #111; color: #fff; }
+        .search-box .phone-country-input:disabled { opacity: 0.9; cursor: not-allowed; }
         .search-box button { background: #ff3333; border: none; color: #000; padding: 0.8rem 1rem; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.85rem; display: flex; align-items: center; gap: 0.4rem; transition: background 0.3s, transform 0.2s; }
         .search-box button:hover { background: #ff5555; transform: scale(1.02); }
 
@@ -519,7 +524,7 @@
             /* Buscador: cada campo en su propia linea */
             .search-box { flex-wrap: wrap; padding: 0.3rem; gap: 0; }
             .search-box input, .search-box select { width: 100% !important; flex: none; }
-            .search-box .token-input, .search-box .id-input, .search-box .country-input { border-left: 0; border-top: 1px solid rgba(255, 51, 51, 0.3); }
+            .search-box .token-input, .search-box .id-input, .search-box .country-input, .search-box .phone-country-input { border-left: 0; border-top: 1px solid rgba(255, 51, 51, 0.3); }
             .search-box button { width: 100%; justify-content: center; margin-top: 0.3rem; }
             /* FeedBack al final de la pagina, sin tapar las tarjetas */
             .floating-feedback { position: relative; bottom: auto; right: auto; align-self: center; margin: 0.5rem auto 1rem; order: 1; box-shadow: 0 2px 10px rgba(255, 51, 51, 0.3); }
@@ -731,6 +736,15 @@
                 <input type="text" id="searchInput" placeholder="Selecciona una herramienta y escribe aquí..." autocomplete="off">
                 <input type="password" id="tokenInput" class="token-input" placeholder="Token" autocomplete="new-password" spellcheck="false" data-lpignore="true" data-1p-ignore>
                 <input type="password" id="accountIdInput" class="id-input" placeholder="ID de acceso" autocomplete="new-password" spellcheck="false" data-lpignore="true" data-1p-ignore>
+                <select id="phoneCountryInput" class="phone-country-input" aria-label="País / prefijo telefónico">
+                    <option value="34" selected>🇪🇸 España +34</option>
+                    <optgroup label="Latinoamérica y Caribe">
+                        <option value="54">🇦🇷 Argentina +54</option><option value="591">🇧🇴 Bolivia +591</option><option value="55">🇧🇷 Brasil +55</option><option value="56">🇨🇱 Chile +56</option><option value="57">🇨🇴 Colombia +57</option><option value="506">🇨🇷 Costa Rica +506</option><option value="53">🇨🇺 Cuba +53</option><option value="1">🇩🇴 República Dominicana +1</option><option value="593">🇪🇨 Ecuador +593</option><option value="503">🇸🇻 El Salvador +503</option><option value="502">🇬🇹 Guatemala +502</option><option value="504">🇭🇳 Honduras +504</option><option value="52">🇲🇽 México +52</option><option value="505">🇳🇮 Nicaragua +505</option><option value="507">🇵🇦 Panamá +507</option><option value="595">🇵🇾 Paraguay +595</option><option value="51">🇵🇪 Perú +51</option><option value="1">🇵🇷 Puerto Rico +1</option><option value="598">🇺🇾 Uruguay +598</option><option value="58">🇻🇪 Venezuela +58</option><option value="509">🇭🇹 Haití +509</option>
+                    </optgroup>
+                    <optgroup label="Europa y otros">
+                        <option value="1">🇺🇸 Estados Unidos +1</option><option value="44">🇬🇧 Reino Unido +44</option><option value="33">🇫🇷 Francia +33</option><option value="49">🇩🇪 Alemania +49</option><option value="39">🇮🇹 Italia +39</option><option value="351">🇵🇹 Portugal +351</option><option value="31">🇳🇱 Países Bajos +31</option><option value="32">🇧🇪 Bélgica +32</option><option value="41">🇨🇭 Suiza +41</option><option value="376">🇦🇩 Andorra +376</option><option value="353">🇮🇪 Irlanda +353</option><option value="43">🇦🇹 Austria +43</option><option value="46">🇸🇪 Suecia +46</option><option value="47">🇳🇴 Noruega +47</option><option value="45">🇩🇰 Dinamarca +45</option><option value="358">🇫🇮 Finlandia +358</option><option value="48">🇵🇱 Polonia +48</option><option value="40">🇷🇴 Rumanía +40</option><option value="30">🇬🇷 Grecia +30</option><option value="7">🇷🇺 Rusia +7</option><option value="380">🇺🇦 Ucrania +380</option><option value="90">🇹🇷 Turquía +90</option><option value="212">🇲🇦 Marruecos +212</option>
+                    </optgroup>
+                </select>
                 <select id="googleCountryInput" class="country-input" aria-label="País para Google Dorking">
                     <option value="es" selected>España</option>
                     <optgroup label="Latinoamérica y Caribe">
@@ -780,7 +794,7 @@
     <div class="format-toast" id="formatToast">
         <div class="format-toast-icon">!</div>
         <div class="format-toast-content">
-            <strong>Formato incorrecto. Usa el siguiente formato:</strong>
+            <strong id="formatToastStrong">Formato incorrecto. Usa el siguiente formato:</strong>
             <span id="formatToastExample"></span>
         </div>
     </div>
@@ -1431,13 +1445,45 @@
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.id === currentCategory));
         }
 
+        // --- Selector de país para teléfono: prefijo internacional (editable) o país fijado (bloqueado) ---
+        const PHONE_FIXED = { '/nequi/phone': '57', '/wom/phone': '57', '/cuba/phone': '53', '/mexico/phone': '52', '/argentina/phone': '54' };
+        let lastIntlDial = '34';
+        function phoneFixedDial(tool) {
+            if (!tool || !tool.endpoint) return null;
+            for (const p in PHONE_FIXED) { if (tool.endpoint.includes(p)) return PHONE_FIXED[p]; }
+            return null;
+        }
+        function phoneLocalExample(tool) {
+            const fixed = phoneFixedDial(tool);
+            let ex = (tool && tool.example ? tool.example : '').replace(/\D/g, '');
+            if (!fixed) return '666666666';
+            if (ex.startsWith(fixed)) ex = ex.slice(fixed.length);
+            return ex || '1111111111';
+        }
+        function updatePhoneCountry(tool) {
+            const sel = document.getElementById('phoneCountryInput');
+            const input = document.getElementById('searchInput');
+            if (!sel) return;
+            if (!tool || tool.type !== 'phone') { sel.disabled = false; return; }
+            const fixed = phoneFixedDial(tool);
+            if (fixed) { sel.value = fixed; sel.disabled = true; }
+            else { sel.disabled = false; sel.value = lastIntlDial; }
+            if (input) input.placeholder = phoneLocalExample(tool);
+        }
+        (function () {
+            const sel = document.getElementById('phoneCountryInput');
+            if (sel) sel.addEventListener('change', function () { if (!sel.disabled) lastIntlDial = sel.value; });
+        })();
+
         function selectTool(tool) {
             selectedTool = tool;
             const searchBox = document.getElementById('searchBox');
             searchBox.classList.toggle('restricted-mode', tool.type === 'id' || tool.type === 'matricula');
             searchBox.classList.toggle('google-dorking-mode', tool.type === 'full_name');
+            searchBox.classList.toggle('phone-mode', tool.type === 'phone');
             const input = document.getElementById('searchInput');
             input.placeholder = tool.example || 'Escribe aquí...';
+            updatePhoneCountry(tool);
             document.getElementById('selectedModuleName').textContent = tool.name;
             document.getElementById('selectedModule').classList.add('show');
             closeModuleMenu();
@@ -1446,7 +1492,8 @@
 
         function clearSelectedTool() {
             selectedTool = null;
-            document.getElementById('searchBox').classList.remove('restricted-mode', 'google-dorking-mode');
+            document.getElementById('searchBox').classList.remove('restricted-mode', 'google-dorking-mode', 'phone-mode');
+            updatePhoneCountry(null);
             document.getElementById('searchInput').placeholder = 'Selecciona una herramienta y escribe aquí...';
             document.getElementById('selectedModule').classList.remove('show');
             currentCategory = null;
@@ -1519,14 +1566,17 @@
                         selectedTool = null;
                         card.classList.remove('selected');
                         document.getElementById('searchInput').placeholder = 'Selecciona una herramienta y escribe aquí...';
-                        document.getElementById('searchBox').classList.remove('restricted-mode', 'google-dorking-mode');
+                        document.getElementById('searchBox').classList.remove('restricted-mode', 'google-dorking-mode', 'phone-mode');
+                        updatePhoneCountry(null);
                     } else {
                         selectedTool = tool;
                         document.getElementById('searchBox').classList.toggle('restricted-mode', tool.type === 'id' || tool.type === 'matricula');
                         document.getElementById('searchBox').classList.toggle('google-dorking-mode', tool.type === 'full_name');
+                        document.getElementById('searchBox').classList.toggle('phone-mode', tool.type === 'phone');
                         document.querySelectorAll('.result-card').forEach(c => c.classList.remove('selected'));
                         card.classList.add('selected');
                         if (tool.example) document.getElementById('searchInput').placeholder = tool.example;
+                        updatePhoneCountry(tool);
                     }
                 });
                 grid.appendChild(card);
@@ -1577,10 +1627,12 @@
             return phone.replace(/\D/g, '');
         }
 
-        function showFormatToast(example) {
+        function showToastMessage(title, detail) {
             const toast = document.getElementById('formatToast');
+            const strongEl = document.getElementById('formatToastStrong');
             const exampleEl = document.getElementById('formatToastExample');
-            exampleEl.textContent = example || 'Formato no especificado';
+            if (strongEl) strongEl.textContent = title;
+            exampleEl.textContent = detail || '';
             if (formatToastTimeout) {
                 clearTimeout(formatToastTimeout);
                 toast.classList.remove('show');
@@ -1591,6 +1643,16 @@
                 toast.classList.remove('show');
                 formatToastTimeout = null;
             }, 5000);
+        }
+
+        function showFormatToast(example) {
+            showToastMessage('Formato incorrecto. Usa el siguiente formato:', example || 'Formato no especificado');
+        }
+
+        // Aviso cuando se escribe el prefijo (+) en una herramienta de teléfono.
+        let phonePrefixWarned = false;
+        function warnPhonePrefix() {
+            showToastMessage('Quita el prefijo (+) del número', 'Escribe solo el número local y elige el país en el desplegable de la izquierda.');
         }
 
         function buildEndpoint(tool, value) {
@@ -1616,8 +1678,18 @@
                 return tool.endpoint.replace('{value}', encodeURIComponent(value));
             }
             if (tool.inputType === 'phone') {
-                const cleaned = cleanPhone(value);
+                let cleaned = cleanPhone(value);
                 if (cleaned.length < 8) return null;
+                // Prefijo de país: solo en teléfono internacional (no en directorios por país),
+                // y solo si el usuario no escribió ya un + al principio.
+                if (tool.type === 'phone' && !value.trim().startsWith('+')) {
+                    const PHONE_LOCAL = ['/nequi/phone', '/wom/phone', '/cuba/phone', '/mexico/phone', '/argentina/phone'];
+                    const isLocalDir = PHONE_LOCAL.some(p => tool.endpoint.includes(p));
+                    if (!isLocalDir) {
+                        const dial = (document.getElementById('phoneCountryInput').value || '').replace(/\D/g, '');
+                        if (dial && !cleaned.startsWith(dial)) cleaned = dial + cleaned;
+                    }
+                }
                 return tool.endpoint.replace('{value}', encodeURIComponent(cleaned));
             }
             return tool.endpoint.replace('{value}', encodeURIComponent(value.trim()));
@@ -1654,6 +1726,14 @@
                 }
                 if (currentPanel === 'smm' && selectedTool.pattern && !selectedTool.pattern.test(query)) {
                     showFormatToast(selectedTool.example);
+                    return;
+                }
+                if (selectedTool.type === 'phone' && query.includes('+')) {
+                    warnPhonePrefix();
+                    const inp = document.getElementById('searchInput');
+                    inp.focus();
+                    inp.style.borderColor = '#ff5555';
+                    setTimeout(() => { inp.style.borderColor = ''; }, 1500);
                     return;
                 }
                 const endpoint = buildEndpoint(selectedTool, query);
@@ -1768,6 +1848,13 @@
 
         document.getElementById('searchInput').addEventListener('keypress', function(e) {
             if (e.key === 'Enter') performSearch();
+        });
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            if (selectedTool && selectedTool.type === 'phone' && e.target.value.includes('+')) {
+                if (!phonePrefixWarned) { warnPhonePrefix(); phonePrefixWarned = true; }
+            } else {
+                phonePrefixWarned = false;
+            }
         });
 
         function openUpdates() {
@@ -2221,6 +2308,7 @@
             const tw = reduce ? 1 : 0.72 + 0.28 * Math.sin(t * 0.0022 + p.ph);
             const near = Math.max(0, 1 - Math.abs(yn - scan) * 9);
             const alpha = Math.min(1, p.a * tw * 1.15 + near * 0.55);
+            // degradado: arriba rosado claro, abajo rojo intenso
             const g = Math.round(150 - yn * 125 + near * 80), b = Math.round(160 - yn * 120 + near * 70);
             ctx.fillStyle = p.hi ? `rgba(255,235,235,${alpha})` : `rgba(255,${g},${b},${alpha})`;
             const sz = dot * p.s * (p.hi ? 1.6 : 1);
