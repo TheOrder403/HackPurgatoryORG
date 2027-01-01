@@ -38,7 +38,6 @@
   "sameAs": [
     "https://t.me/HackPurgatory",
     "https://discord.gg/pRSTnb9A7j",
-    "https://www.linkedin.com/in/hackpurgatory",
 	"https://x.com/HackPurgatoryZ",
 	"https://www.instagram.com/hackpurgatory"
   ],
@@ -1493,6 +1492,44 @@ body {
 }
 /* Desactivar la antigua rejilla que quedaba oculta tras el body */
 body::before { display: none !important; }
+/* Cifras más visibles (radar y panel) */
+.radar-callout .callout-content strong{font-size:15px!important;letter-spacing:.02em!important;text-shadow:0 0 12px rgba(255,60,75,.45)}
+.radar-callout .callout-content small{font-size:9.5px!important;color:#d9cdd0!important}
+.radar-callout .callout-icon{width:18px!important;height:18px!important;flex-basis:18px!important}
+.stats-panel .metric-item{grid-template-columns:78px minmax(0,1fr)!important}
+.stats-panel .metric-value{font-size:clamp(1.9rem,3.2vw,2.35rem)!important;text-shadow:0 0 18px rgba(255,65,80,.35)!important}
+.hp-counting{color:#ff8a92!important}
+.stats-panel .metric-label{overflow-wrap:normal!important;word-break:normal!important}
+@media (max-width:600px){
+  .radar-callout .callout-content strong{font-size:12.5px!important}
+  .radar-callout .callout-content small{font-size:8.5px!important}
+  .stats-panel .metric-item{grid-template-columns:70px minmax(0,1fr)!important}
+  .stats-panel .metric-value{font-size:1.85rem!important}
+}
+/* Portada en pantallas medianas: radar arriba y estadísticas debajo */
+@media (min-width:851px) and (max-width:1200px){
+  .command-deck{align-items:center!important}
+  .deck-visual{grid-template-columns:minmax(0,1fr)!important;justify-items:center;gap:16px!important}
+  .deck-visual .stats-panel{width:min(100%,330px)!important;max-width:330px!important}
+}
+/* Canales divididos: información / chat */
+#contact .hp-channel-group{padding:12px;border:1px solid rgba(255,55,55,.16);border-radius:12px;background:rgba(255,35,35,.035)}
+#contact .hp-channel-group+.hp-channel-group{margin-top:12px}
+#contact .hp-channel-group-head{display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:12px;padding:2px 4px 10px}
+#contact .hp-channel-group-copy h3{margin:0 0 3px;color:#fff;font-size:14px;font-weight:750;letter-spacing:.01em}
+#contact .hp-channel-group-copy p{margin:0;color:rgba(255,210,210,.62);font-size:12px;line-height:1.45}
+#contact .hp-channel-badge{padding:4px 9px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+#contact .is-info .hp-channel-badge{color:#ffd6d8;background:rgba(255,52,61,.12);border:1px solid rgba(255,52,61,.4)}
+#contact .is-chat .hp-channel-badge{color:#fff;background:linear-gradient(135deg,#ff343d,#b3121b);border:1px solid rgba(255,90,98,.7);box-shadow:0 0 14px rgba(255,52,61,.35)}
+#contact .is-chat{border-color:rgba(255,55,55,.32)!important;background:rgba(255,35,35,.06)!important}
+#contact .hp-channel-group .hp-social-grid{margin-top:0}
+#contact .hp-social-name{white-space:nowrap}
+@media (max-width:600px){
+  #contact .hp-channel-group{padding:10px}
+  #contact .hp-channel-group-head{grid-template-columns:7px minmax(0,1fr);row-gap:8px}
+  #contact .hp-channel-badge{grid-column:2;justify-self:start}
+  #contact .hp-channel-group .hp-social-grid{grid-template-columns:1fr}
+}
 </style>
 
 </head>
@@ -1598,16 +1635,16 @@ body::before { display: none !important; }
   <span class="callout-line"></span>
   <span class="callout-content">
     <svg class="callout-icon telegram-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 4.35 18.6 19c-.23 1.03-.84 1.28-1.7.8l-4.7-3.47-2.27 2.18c-.25.25-.46.46-.94.46l.34-4.8 8.73-7.89c.38-.34-.08-.53-.59-.19L6.68 13.02 2.05 11.57c-1.01-.32-1.03-1.01.21-1.5L20.37 3.1c.84-.31 1.58.2 1.33 1.25Z"/></svg>
-    <span><strong>4,404</strong><small>Canales en Revision</small></span>
+    <span><strong>4354</strong><small>Canales en Revisión</small></span>
   </span>
 </div>
 <div class="radar-callout callout-network">
   <span class="callout-line"></span>
-  <span class="callout-content"><span class="callout-mini-icon">◎</span><span><strong>1250</strong><small>Identidades en Verificacion</small></span></span>
+  <span class="callout-content"><span class="callout-mini-icon">◎</span><span><strong>2154</strong><small>Identidades en Verificación</small></span></span>
 </div>
 <div class="radar-callout callout-web">
   <span class="callout-line"></span>
-  <span class="callout-content"><span class="callout-mini-icon">⌘</span><span><strong>625</strong><small>Paginas Investigadas</small></span></span>
+  <span class="callout-content"><span class="callout-mini-icon">⌘</span><span><strong>625</strong><small>Páginas Investigadas</small></span></span>
 </div>
 <span class="radar-crosshair horizontal"></span><span class="radar-crosshair vertical"></span>
 </div>
@@ -1616,7 +1653,7 @@ body::before { display: none !important; }
 <div class="metric-list">
 <div class="metric-item">
 <span class="metric-value">252</span>
-<span class="metric-label">Grupos/Canales Cerrados</span>
+<span class="metric-label">Grupos/<wbr>Canales Cerrados</span>
 </div>
 <div class="metric-item">
 <span class="metric-value">28</span>
@@ -1671,37 +1708,48 @@ body::before { display: none !important; }
 <section id="contact">
 <h2>Canales</h2>
 <p>Si deseas unirte, accede a nuestros canales oficiales para aprender y conocer a nueva gente dentro de nuestra comunidad, aquí tienes los botones directos a nuestros grupos y canales totalmente oficiales, eres totalmente bienvenido, es posible que algunas de nuestras comunidades esten un poco inactivas aunque ya estamos arreglando esos problemas de forma rapida añadiendo nuevo contenido para todos:</p>
-<div aria-label="Información de los canales oficiales" class="hp-channel-panel"><div class="hp-channel-row"><span aria-hidden="true" class="hp-channel-dot"></span><span class="hp-channel-label">Comunidad</span><span class="hp-channel-detail">Convivencia y unidad</span></div><div class="hp-channel-row"><span aria-hidden="true" class="hp-channel-dot"></span><span class="hp-channel-label">Actualizaciones</span><span class="hp-channel-detail">Noticias, avisos y publicaciones</span></div><div class="hp-channel-row"><span aria-hidden="true" class="hp-channel-dot"></span><span class="hp-channel-label">Redes oficiales</span><span class="hp-channel-detail">Novedades y operaciones</span></div><div class="hp-social-grid" aria-label="Redes sociales oficiales"><a href="https://t.me/HackPurgatory" target="_blank">
+<div aria-label="Canales y grupos oficiales" class="hp-channel-panel">
+<div class="hp-channel-group is-info">
+<div class="hp-channel-group-head">
+<span aria-hidden="true" class="hp-channel-dot"></span>
+<div class="hp-channel-group-copy"><h3>Canales de información</h3><p>Únete para estar al día de noticias, avisos y operaciones.</p></div>
+<span class="hp-channel-badge">Solo lectura</span>
+</div>
+<div class="hp-social-grid" aria-label="Canales de información"><a href="https://t.me/HackPurgatory" target="_blank" rel="noopener noreferrer" aria-label="Canal de Telegram (solo lectura)">
 <svg class="icon-svg" viewbox="0 0 24 24">
 <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm4.894 7.221l-1.97 9.28c-.145.658-.537.818-1.084.509l-3-2.21-1.446 1.394c-.159.159-.295.295-.604.295l.213-3.053 5.56-5.022c.242-.213-.054-.333-.373-.121l-6.869 4.326-2.962-.924c-.643-.203-.658-.643.135-.954l11.566-4.458c.538-.196 1.006.128.832.954z"></path>
 </svg>
-        Telegram
-      </a><a href="https://discord.gg/pRSTnb9A7j" target="_blank">
-<svg class="icon-svg" viewbox="0 0 24 24">
-<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028c.462-.63.872-1.295 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128c.125-.094.25-.188.372-.284a.076.076 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.076.076 0 0 1 .078.01c.12.096.245.19.37.284a.077.077 0 0 1-.006.127a12.3 12.3 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.77 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"></path>
-</svg>
-        Discord
-      </a><a href="https://www.linkedin.com/in/hackpurgatory" target="_blank">
-<svg class="icon-svg" viewbox="0 0 24 24">
-<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"></path>
-</svg>
-  		LinkedIn
-	  </a><a href="https://x.com/HackPurgatoryZ" target="_blank">
+<span class="hp-social-name">Telegram</span></a><a href="https://x.com/HackPurgatoryZ" target="_blank" rel="noopener noreferrer">
 <svg class="icon-svg" viewbox="0 0 24 24">
 <path d="M18.901 1.153h3.68l-8.04 9.19L23.5 22.847h-7.406l-5.8-7.584-6.64 7.584H.273l8.6-9.83L.5 1.153h7.594l5.243 6.932 5.564-6.932zm-1.29 19.35h2.04L7.22 3.1H5.07l12.54 17.403z"></path>
 </svg>
-        X (Twitter)
-      </a><a href="https://signal.group/#CjQKIMLOA2qTCJTRWp6ZXiixtL5eUSBx4hzevtaV9p__6uOqEhCcqeYoQHJ9Etus813GvKeV" style="display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:#FFFFFF; font-family:sans-serif;" target="_blank">
-<svg class="icon-svg" fill="currentColor" height="20" viewbox="0 0 24 24" width="20">
-<path d="M12 2C6.477 2 2 5.94 2 10.8c0 2.77 1.46 5.24 3.75 6.86-.15 1.2-.63 2.3-1.4 3.34-.2.27.06.63.38.5 1.63-.68 3.02-1.5 3.98-2.2.99.21 2.05.32 3.29.32 5.523 0 10-3.94 10-8.82S17.523 2 12 2z"></path>
-</svg>
-		Signal
-	  </a><a href="https://www.instagram.com/hackpurgatory" target="_blank">
+<span class="hp-social-name">X (Twitter)</span></a><a href="https://www.instagram.com/hackpurgatory" target="_blank" rel="noopener noreferrer">
 <svg class="icon-svg" viewbox="0 0 24 24">
 <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"></path>
 </svg>
-        Instagram
-      </a></div></div>
+<span class="hp-social-name">Instagram</span></a></div>
+</div>
+<div class="hp-channel-group is-chat">
+<div class="hp-channel-group-head">
+<span aria-hidden="true" class="hp-channel-dot"></span>
+<div class="hp-channel-group-copy"><h3>Grupos de la comunidad</h3><p>Únete para participar, preguntar y conocer a otros miembros.</p></div>
+<span class="hp-channel-badge">Chat</span>
+</div>
+<div class="hp-social-grid" aria-label="Grupos de la comunidad"><a href="https://t.me/+oVieMBCHZJ83NDU0" target="_blank" rel="noopener noreferrer" aria-label="Grupo de Telegram (chat)">
+<svg class="icon-svg" viewbox="0 0 24 24">
+<path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm4.894 7.221l-1.97 9.28c-.145.658-.537.818-1.084.509l-3-2.21-1.446 1.394c-.159.159-.295.295-.604.295l.213-3.053 5.56-5.022c.242-.213-.054-.333-.373-.121l-6.869 4.326-2.962-.924c-.643-.203-.658-.643.135-.954l11.566-4.458c.538-.196 1.006.128.832.954z"></path>
+</svg>
+<span class="hp-social-name">Telegram</span></a><a href="https://discord.gg/pRSTnb9A7j" target="_blank" rel="noopener noreferrer">
+<svg class="icon-svg" viewbox="0 0 24 24">
+<path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515a.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0a12.64 12.64 0 0 0-.617-1.25a.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057a19.9 19.9 0 0 0 5.993 3.03a.078.078 0 0 0 .084-.028c.462-.63.872-1.295 1.226-1.994a.076.076 0 0 0-.041-.106a13.107 13.107 0 0 1-1.872-.892a.077.077 0 0 1-.008-.128c.125-.094.25-.188.372-.284a.076.076 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.076.076 0 0 1 .078.01c.12.096.245.19.37.284a.077.077 0 0 1-.006.127a12.3 12.3 0 0 1-1.873.892a.077.077 0 0 0-.041.107c.36.698.77 1.362 1.225 1.993a.076.076 0 0 0 .084.028a19.839 19.839 0 0 0 6.002-3.03a.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.956-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419c0-1.333.955-2.419 2.157-2.419c1.21 0 2.176 1.096 2.157 2.42c0 1.333-.946 2.418-2.157 2.418z"></path>
+</svg>
+<span class="hp-social-name">Discord</span></a><a href="https://signal.group/#CjQKIMLOA2qTCJTRWp6ZXiixtL5eUSBx4hzevtaV9p__6uOqEhCcqeYoQHJ9Etus813GvKeV" target="_blank" rel="noopener noreferrer">
+<svg class="icon-svg" fill="currentColor" height="20" viewbox="0 0 24 24" width="20">
+<path d="M12 2C6.477 2 2 5.94 2 10.8c0 2.77 1.46 5.24 3.75 6.86-.15 1.2-.63 2.3-1.4 3.34-.2.27.06.63.38.5 1.63-.68 3.02-1.5 3.98-2.2.99.21 2.05.32 3.29.32 5.523 0 10-3.94 10-8.82S17.523 2 12 2z"></path>
+</svg>
+<span class="hp-social-name">Signal</span></a></div>
+</div>
+</div>
 </section>
 <section id="tool">
 <h2>Nuestros API/Endpoints Gratuitos</h2>
@@ -3598,5 +3646,55 @@ nav .menu-toggle { display: none !important; }
 })();
 </script>
 
+<script id="hp-count-up">
+(() => {
+  const els = [...document.querySelectorAll('.radar-callout .callout-content strong, .stats-panel .metric-value')];
+  if (!els.length) return;
+  const fmt = (n) => { try { return new Intl.NumberFormat('es-ES', { useGrouping: 'always' }).format(n); } catch (e) { return n.toLocaleString('es-ES'); } };
+  const parse = (t) => parseInt(String(t).replace(/[^0-9]/g, ''), 10);
+  els.forEach((el) => { const n = parse(el.textContent); if (!isNaN(n)) el.textContent = fmt(n); });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
+
+  function run(el) {
+    let target = parse(el.textContent);
+    if (isNaN(target) || target <= 0) return;
+    const duration = 1600;
+    let start = performance.now();
+    let from = 0;
+    let written = fmt(0);
+    el.textContent = written;
+    el.classList.add('hp-counting');
+    const step = (now) => {
+      if (el.textContent !== written) {
+        const updated = parse(el.textContent);
+        if (!isNaN(updated)) { from = parse(written) || 0; target = updated; start = now; }
+      }
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      written = fmt(Math.round(from + (target - from) * eased));
+      el.textContent = written;
+      if (t < 1) requestAnimationFrame(step);
+      else el.classList.remove('hp-counting');
+    };
+    requestAnimationFrame(step);
+  }
+
+  const startObserving = () => {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { io.unobserve(entry.target); run(entry.target); }
+      });
+    }, { threshold: 0.6 });
+    els.forEach((el) => io.observe(el));
+  };
+
+  const preloader = document.getElementById('preloader');
+  if (!preloader || preloader.classList.contains('hidden')) { startObserving(); return; }
+  const mo = new MutationObserver(() => {
+    if (preloader.classList.contains('hidden')) { mo.disconnect(); setTimeout(startObserving, 350); }
+  });
+  mo.observe(preloader, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
 </body>
 </html>
