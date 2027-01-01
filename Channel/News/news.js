@@ -1,7 +1,4 @@
-/* NOTICIAS DE HACK [PURGATORY]
-   Añade cada noticia nueva al principio de la lista, justo después de "window.NEWS_DATA = [".
-   Copia una noticia que ya exista, cambia los textos y revisa que cada bloque termine en "},".
-   Cada párrafo va entre comillas dentro de [ ... ], separado por comas. */
+
 window.NEWS_DATA = [
   {
     "id": 27,
