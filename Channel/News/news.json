@@ -1,5 +1,4 @@
-
-window.NEWS_DATA = [
+[
   {
     "id": 27,
     "date": "2026-12-24",
@@ -746,4 +745,4 @@ window.NEWS_DATA = [
       "5 de marzo · Operación Bugs contra Wasabi Hub"
     ]
   }
-];
+]
